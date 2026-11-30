@@ -236,6 +236,7 @@ const RULES = [
      tituloS5=…               (cabecera o fila de cardio) título del día solo esa semana
      moverS6=X                (cabecera) esa semana, todo lo de ese día se hace el día X: como
                               «Mover este entreno» de Hoy, y la rodilla también lo sigue
+     fijoS7                   (fila) esa semana se queda en su día aunque el día se mueva
      cardio · hitos · regla · nota · grupos · reglas-bloque · desglose=…   filas de texto/tablas
    Dos cabeceras con la misma letra son un mismo día (sus filas, seguidas).
    El sábado de S1 y el domingo sin sesión: si un domingo no tiene sesión esa semana,
@@ -327,7 +328,11 @@ function construirVolumen(hoja) {
     // Dentro de una sesión: la cabecera de la tabla y los ejercicios (con objetivo en B). Una
     // fila sin objetivo (p. ej. un texto pegado a la tabla) cierra la sesión.
     if (sesion && a === 'Ejercicio') continue;
-    if (sesion && t(`B${r}`)) { sesion.filas.push({ x: ejercicio(r, a, t(`B${r}`), e), dias: diasPorSemana(e, `L${r}`) }); continue; }
+    if (sesion && t(`B${r}`)) {
+      const fijos = Object.keys(e).map((k) => /^fijoS(\d+)$/.exec(k)).filter(Boolean).map((mm) => +mm[1]);
+      sesion.filas.push({ x: ejercicio(r, a, t(`B${r}`), e), dias: diasPorSemana(e, `L${r}`), fijos });
+      continue;
+    }
     sesion = null;
     if (typeof e.sesion === 'string') {   // bloque de cardio y carrera
       vol.cardio.push({ letra: e.sesion, titulo: e.titulo || '', titulos: titulosPorSemana(e), x: ejercicio(r, t(`B${r}`).trim(), 'Cardio', e) });
@@ -371,9 +376,11 @@ function sesionesDeSemana(vol, n) {
     return out[letra];
   };
   const movidas = {};   // filas que esa semana van a otro día que el de su cabecera
+  const fijas = {};     // filas que esa semana se quedan en su día aunque el día se mueva («fijoS7»)
   vol.cabeceras.forEach((c) => c.filas.forEach((f) => {
     const letra = diaDe(f.dias, diaDe(c.dias, c.letra));
     if (letra !== diaDe(c.dias, c.letra)) (movidas[letra] = movidas[letra] || []).push(f.x);
+    if (n && (f.fijos || []).includes(n)) (fijas[letra] = fijas[letra] || []).push(f.x);
   }));
   for (const c of vol.cabeceras) {
     const letra = diaDe(c.dias, c.letra);
@@ -407,6 +414,7 @@ function sesionesDeSemana(vol, n) {
     const s = out[letra];
     if (!s) continue;
     delete s.conFilas;
+    if (fijas[letra]) s.fijas = fijas[letra];
     // Fuera el día que esa semana no tiene nada que hacer (todo «—»).
     if (n && (!s.exercises.length || s.exercises.every((x) => x.pres[n - 1].skip))) continue;
     ordenadas[letra] = s;
@@ -636,14 +644,15 @@ function sesionesDe(n) {
     if (origenes.includes(letra)) {
       const a = NOMBRE_DIA[movidos[letra]].toLowerCase();
       out[letra] = { ...base[letra], id: `VOL-${letra}`, dow: DOW[letra], name: NOMBRE_DIA[letra], title: `Libre (movido al ${a})`,
-        exercises: [], note: `Lo de este día se hace el ${a}.`, movidoA: movidos[letra] };
+        exercises: [...(base[letra].fijas || [])], note: `Lo de este día se hace el ${a}.`, movidoA: movidos[letra] };
     }
     if (!llegan.length) {
       if (!origenes.includes(letra) && base[letra]) out[letra] = base[letra];
       continue;
     }
     const vistos = new Set(propia ? propia.exercises.map((x) => x.id) : []);
-    const extra = llegan.flatMap((de) => base[de].exercises).filter((x) => !vistos.has(x.id) && vistos.add(x.id));
+    const extra = llegan.flatMap((de) => base[de].exercises.filter((x) => !(base[de].fijas || []).includes(x)))
+      .filter((x) => !vistos.has(x.id) && vistos.add(x.id));
     const notaDe = llegan.map((de) => NOMBRE_DIA[de].toLowerCase()).join(' y del ');
     const conTitulo = propia && propia.exercises.length ? `${tituloCorto(propia.title)} + lo` : 'Lo';
     out[letra] = {

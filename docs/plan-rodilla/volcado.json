@@ -13,7 +13,7 @@
    "v": "(L) Lunes  ·  Rehab + Isquios + Hombro + Gemelo + Espalda (desde S3)"
   },
   "L4": {
-   "v": "sesion;moverS6=X"
+   "v": "sesion;moverS6=X;moverS7=M"
   },
   "A5": {
    "v": "Ejercicio"
@@ -292,7 +292,7 @@
    "v": "4 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)"
   },
   "I12": {
-   "v": "4 @ RIR1/0"
+   "v": "2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido"
   },
   "J12": {
    "v": "5 @ RIR1/0"
@@ -514,7 +514,7 @@
    "v": "3 @ RIR1/0"
   },
   "I20": {
-   "v": "3 @ RIR1/0"
+   "v": "3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)"
   },
   "J20": {
    "v": "3 @ RIR1/0"
@@ -709,13 +709,13 @@
    "v": "(X) Miércoles  ·  sin gimnasio  ·  solo carrera (ver bloque de carrera)"
   },
   "L28": {
-   "v": "sesion;tituloS5=Paseo · semana del chalazión;moverS6=J"
+   "v": "sesion;tituloS5=Paseo · semana del chalazión;moverS6=J;moverS7=J"
   },
   "A30": {
    "v": "(J) Jueves  ·  Pull  (desde S3; S1-S2 se hizo el miércoles)"
   },
   "L30": {
-   "v": "sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro)"
+   "v": "sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro);moverS7=X"
   },
   "A31": {
    "v": "Ejercicio"
@@ -1438,7 +1438,7 @@
    "v": "3 x45 s"
   },
   "I54": {
-   "v": "—"
+   "v": "3 x45 s"
   },
   "J54": {
    "v": "—"
@@ -1447,7 +1447,7 @@
    "v": "Semana del chalazión (S5): el isométrico va el jueves (el del viernes) y el sábado. Respirando, sin apnea."
   },
   "L54": {
-   "v": "id=sentadilla-espanola;S6=S"
+   "v": "id=sentadilla-espanola;S6=S;S7=L;fijoS7"
   },
   "A55": {
    "v": "Patada de tríceps (mancuerna o goma)"
@@ -2698,7 +2698,7 @@
    "v": "—"
   },
   "I101": {
-   "v": "10' Z2"
+   "v": "—"
   },
   "J101": {
    "v": "10' Z2"
@@ -3130,7 +3130,7 @@
    "v": "Mié: lo del lunes\nJue: carrera N3 + prueba\nDom: partido\nTest 2 → vie 4/12"
   },
   "I113": {
-   "v": "Lun: +1 escalón\nMié: N4\nVie: test 2"
+   "v": "Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2"
   },
   "J113": {
    "v": "Lun: +1 escalón\nMié: N5"
@@ -4663,7 +4663,7 @@
    "v": "S7"
   },
   "D41": {
-   "v": "Push + bici 10' Z2"
+   "v": "Push (sin bici)"
   },
   "E41": {
    "v": "—"

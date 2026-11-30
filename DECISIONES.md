@@ -749,7 +749,24 @@ brazos ni hombro, que van el viernes con el torso) y el torso del viernes en el 
     Pruebas ajustadas: las que usaban S6 como semana normal miran S7; `contenido` y `contenido-ui`
     entienden `moverSn`; prueba nueva en `cambios.test.mjs`.
 
-## Pendientes abiertos (24/11)
+## S7 tras el partido (30/11)
+
+El partido del 29/11 fue bien: la rodilla sin molestias, pero con agujetas en gemelos, sóleo y
+piramidal. El lunes 30 no puede entrenar (solo la iso) y junta la sesión del lunes con el push del
+martes.
+
+126. **La semana, en el Excel (columna de S7).** Lun 30: solo sentadilla iso 3×45 s. Mar 1: push +
+    lo del lunes (`moverS7=M`), con el escalón nuevo de la prensa si esa mañana está igual o mejor
+    (el partido ya lleva 48 h); gemelos 2 series a RIR 2-3 por las agujetas y una línea en el press
+    inclinado: empezar por la rodilla (iso, touchdown, prensa y abducción). Sin bici el martes. Mié 2:
+    pull (`moverS7=X` en el jueves); jue 3: carrera N4 (`moverS7=J` en el miércoles), a 48 h del
+    escalón. Vie 4: test 2 + pierna 2 + bici; sáb, torso en casa; dom, carrera (repite). Series: 74.
+    **Código nuevo: `fijoS7`** en una fila: esa semana se queda en su día aunque el día se mueva (la
+    iso del sábado va al lunes con `S7=L;fijoS7`, y el resto del lunes al martes). La bici, si S4 fue
+    sin viernes, se estrena el viernes 4/12. Pruebas que usaban S7 como semana normal, a S8; nueva
+    prueba de `fijoS7` en `cambios.test.mjs`.
+
+## Pendientes abiertos (30/11)
 
 Lista viva: quitar lo que se resuelva y añadir lo nuevo.
 
@@ -759,8 +776,7 @@ Lista viva: quitar lo que se resuelva y añadir lo nuevo.
 - **+1 serie de deltoides posterior en todas las semanas:** aceptado por el usuario el 17/10
   (pasaría de 1→3 a 2→4), pero el Excel sigue con 1→3 (fila «Posterior polea», jueves).
 - **Semana S5 (chalazión):** aplicada (116-119), y S6-S8 reajustadas (120-122).
-- **Después del partido (29/11):** mirar las mañanas del 30/11 y el 1/12 antes de las novedades de
-  S7; si el partido fue mal, la app lo trata como brote (no había novedad sin validar). Si el médico cambia algo o no hace el
+- **Partido del 29/11:** fue bien (126). La rodilla, sin molestias el 30/11. Si el médico cambia algo o no hace el
   isométrico/torso, nada que tocar: «Quitar de este día» en Hoy. Al volver, la española 5×45 s
   del brote/viaje sigue sin cambiar de nombre (111).
 - **Criterios para pasar a pliometría** tras llegar a ×6 (después del viaje): sin definir.

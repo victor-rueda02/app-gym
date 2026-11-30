@@ -5,7 +5,7 @@ CAMBIA CARDIO · 'Martes (Post-Push) | Bici Z2 (65–75% FC)' (fila 92 -> 101)
     F: '20 min' -> '—'
     G: '20 min' -> '—'
     H: '22 min' -> '—'
-    I: '25 min' -> "10' Z2"
+    I: '25 min' -> '—'
     J: '20 min' -> "10' Z2"
     K: 'Cadencia alta 85–90 rpm, sillín alto (rodilla a 20-25° abajo), 100% sentado. Cero impacto.' -> 'No se hizo en S1: estímulo NUEVO [LÓGICA]. Entra en S4 (el viernes) solo si S2 y S3 cumplieron la regla; desde S5, martes y viernes. Sin Z3 en este bloque. Lo primero que se quita si hay brote. Sillín alto (rodilla a 20-25° abajo), 85-90 rpm, sentado. 10 min fijos en el bloque; subir a 15 después del viaje, como novedad única.'
 ALTA CARDIO · 'Viernes (tras pierna 2) | Bici Z2 (sin Z3 en este bloque)' (fila 102)
@@ -137,7 +137,7 @@ ALTA CARDIO · 'Hitos y avisos | Calendario' (fila 113)
     F: 'AVISO fisio\n(ver Seguimiento)\nVie: bici'
     G: 'Lun: x8\nMar-dom: pausa (chalazión)\nJue y sáb: isométrico\nTest 2 → vie 27/11'
     H: 'Mié: lo del lunes\nJue: carrera N3 + prueba\nDom: partido\nTest 2 → vie 4/12'
-    I: 'Lun: +1 escalón\nMié: N4\nVie: test 2'
+    I: 'Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2'
     J: 'Lun: +1 escalón\nMié: N5'
     K: 'Entrada a la carrera (S2), con la regla de carrera: martes, paseo de 30 min a paso rápido (≤2/10, nivel previo en ≤60 min y el miércoles por la mañana no peor: el criterio 1 se evalúa solo con esa mañana, sin esperar a las 48 h); miércoles antes de correr, 10 touchdown con cada pierna y 20 saltitos a dos piernas (≤2/10). Si se cumplen los tres, 1.ª carrera ese miércoles (N1). Si no, esa semana no hay carrera (el domingo, como mucho, un paseo) y los criterios se repiten el miércoles siguiente [LÓGICA].'
 ALTA J · 'Jalón ancho plano frontal' (fila 32)
@@ -197,7 +197,6 @@ ALTA J · 'Curl martillo scott' (fila 36)
     I: '3 @ RIR1/0'
     J: '3 @ RIR1/0'
     K: 'Prioridad 2 (Bíceps/Braquiorradial) · Agarre neutro (muy amigable para el codo). Bajar en 2-3 s y parar a ~15° de la extensión total para no sobrecargar tendón distal.'
-BAJA/RENOMBRE J · 'Back squat' (fila antigua 37)
 ALTA J · 'Posterior polea' (fila 37)
     B: 'Hombro post.'
     C: '1 @ RIR0'
@@ -209,6 +208,8 @@ ALTA J · 'Posterior polea' (fila 37)
     I: '3 @ RIR1/0'
     J: '3 @ RIR1/0'
     K: 'Salud Hombro / Transversal · Clave para centrar cabeza humeral y compensar presses.'
+BAJA/RENOMBRE J · 'Back squat' (fila antigua 37)
+BAJA/RENOMBRE J · 'Bulgarian split squat' (fila antigua 38)
 ALTA J · 'Curl bayesian' (fila 38)
     B: 'Bíceps'
     C: '2 @ RIR1/0'
@@ -220,7 +221,6 @@ ALTA J · 'Curl bayesian' (fila 38)
     I: '3 @ RIR1/0'
     J: '3 @ RIR1/0'
     K: 'Prioridad 2 (Bíceps en estiramiento) · Hombro en extensión detrás del torso; no dejar que el hombro rote hacia delante al subir.'
-BAJA/RENOMBRE J · 'Bulgarian split squat' (fila antigua 38)
 BAJA/RENOMBRE J · 'Isquios sentado' (fila antigua 39)
 BAJA/RENOMBRE J · 'Aductores' (fila antigua 40)
 BAJA/RENOMBRE J · 'Gemelos prensa' (fila antigua 41)
@@ -277,7 +277,7 @@ ALTA L · 'Prensa unil · pesado y lento n.º 1' (fila 11)
 CAMBIA L · 'Gemelos prensa' (fila 11 -> 12)
     E: '4 @ RIR1/0' -> '4 @ RIR1/0\n2/11: de pie, 1 pierna, mancuerna'
     H: '4 @ RIR1/0' -> '4 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
-    I: '5 @ RIR1/0' -> '4 @ RIR1/0'
+    I: '5 @ RIR1/0' -> '2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido'
 CAMBIA L · 'Hiperextensiones' (fila 12 -> 13)
     E: '2 @ RIR1/0' -> '2 @ RIR1/0\n2/11: PM rumano con barra (RIR 2)'
     H: '3 @ RIR1/0' -> '3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
@@ -317,6 +317,7 @@ ALTA L · 'Aducción unil. polea alta (Pull-in)' (fila 16)
     K: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Prioridad 3 (Dorsal Bajo) · De lado a la polea (con tobillera en muñeca o codo semirrígido) para aislar haz inferior sin usar bíceps ni codo · Sem 1-2 a RIR 1-2.'
 CAMBIA M · 'Press inclinado barra (30–40°)' (fila 16 -> 20)
     G: '3 @ RIR1/0' -> '—'
+    I: '3 @ RIR1/0' -> '3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)'
     J: '4 @ RIR1/0' -> '3 @ RIR1/0'
 CAMBIA M · 'Extensión tríceps unil polea' (fila 17 -> 21)
     G: '3 @ RIR1/0' -> '—'
@@ -352,7 +353,7 @@ ALTA S · 'Sentadilla iso pared unilateral' (fila 54)
     F: '—'
     G: '3 x45 s'
     H: '3 x45 s'
-    I: '—'
+    I: '3 x45 s'
     J: '—'
     K: 'Semana del chalazión (S5): el isométrico va el jueves (el del viernes) y el sábado. Respirando, sin apnea.'
 ALTA S · 'Patada de tríceps (mancuerna o goma)' (fila 55)
@@ -591,7 +592,6 @@ ALTA V · 'Aductores' (fila 49)
     J: '3 @ RIR1/0'
     K: 'Plano transversal/frontal · Pausa de 1 s en apertura máxima sin dolor inguinal/rodilla.'
 BAJA/RENOMBRE V · 'Press máquina neutro ascendente' (fila antigua 49)
-BAJA/RENOMBRE V · 'Dominada neutra dorsal' (fila antigua 50)
 ALTA V · 'Gemelos prensa' (fila 50)
     B: 'Gemelos'
     C: '2 @ RIR1/0'
@@ -603,6 +603,7 @@ ALTA V · 'Gemelos prensa' (fila 50)
     I: '4 @ RIR1/0'
     J: '4 @ RIR1/0'
     K: 'Prensa con pies abajo · Pausa estricta de 2 s en máximo estiramiento abajo (sin rebote elástico).'
+BAJA/RENOMBRE V · 'Dominada neutra dorsal' (fila antigua 50)
 BAJA/RENOMBRE V · 'Remo máquina (pecho apoyado 30°)' (fila antigua 51)
 BAJA/RENOMBRE V · 'Aducción unil. polea alta (Pull-in)' (fila antigua 52)
 BAJA/RENOMBRE X · 'Jalón ancho plano frontal' (fila antigua 25)

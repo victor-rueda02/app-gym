@@ -127,7 +127,8 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
         n++;
         continue;
       }
-      const semanas = [0, 1, 2, 3, 6, 7];
+      // S7 (30/11): la vuelta tras el partido; las celdas con una línea de fecha cambian solo esa semana.
+      const semanas = [0, 1, 2, 3, 6, 7].filter((s) => s !== 6 || !/\n\d{1,2}\/\d{1,2}: /.test(nuevo.pres[s].label));
       assert.deepEqual(semanas.map((s) => sinFecha(nuevo.pres[s].label)),
         semanas.map((s) => e.pres[deAntes(s)].label), `${k} ${e.name}`);
       assert.equal(nuevo.target, e.target, `${k} ${e.name}: objetivo`);
@@ -139,9 +140,10 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
 
 test('series por grupo: 52 → 80 (antes, 88)', () => {
   // S6 (24/11): vuelta tras 2 semanas sin entrenar con partido el domingo: sin pierna 2 ni brazos del pull (56).
+  // S7 (30/11): gemelos del lunes 4 → 2 por las agujetas del partido (74).
   // S5 (semana del chalazión, 17/11): solo el lunes y el torso suave del sábado (antes, 71); desde
   // el 19/11, S6-S8 con las series de S5-S7 de antes (sin el pico de 88).
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => PLAN.seriesPorGrupo(n).TOTAL), [52, 57, 62, 66, 26, 56, 76, 80]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => PLAN.seriesPorGrupo(n).TOTAL), [52, 57, 62, 66, 26, 56, 74, 80]);
 });
 
 test('correctivos (T en prono, W con banda, curl de muñeca): objetivo correctivo y fuera del recuento', () => {
@@ -171,7 +173,7 @@ test('pierna en dos días: rodilla lunes y viernes (S1: jueves), abducción en m
   assert.equal(PLAN.BLOCK_VOL.L.exercises[0].name, 'Sentadilla iso pared unilateral');
   assert.ok(PLAN.BLOCK_VOL.L.exercises.some((e) => /^Abducción de pie unilateral \(máquina\)/.test(e.name)));
   for (let n = 2; n <= 8; n++) {
-    if (n === 5 || n === 6) {   // chalazión (17/11) y vuelta con partido (24/11): el sábado, solo el isométrico
+    if (n >= 5 && n <= 7) {   // S7: la iso del lunes 30/11 sale de esta fila   // chalazión (17/11) y vuelta con partido (24/11): el sábado, solo el isométrico
       const rehab = PLAN.BLOCK_VOL.S.exercises.filter((e) => !e.pres[n - 1].skip && /Rehab/.test(e.target));
       assert.deepEqual(rehab.map((e) => e.id), ['sentadilla-espanola'], `S${n}: sábado`);
       continue;

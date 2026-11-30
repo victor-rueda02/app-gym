@@ -92,18 +92,19 @@ function moverDias(lista, n) {
   for (const cab of CABS) if (cab.dias[`moverS${n}`]) mover[cab.clave] = cab.dias[`moverS${n}`];
   if (!Object.keys(mover).length) return lista;
   const base = Object.fromEntries(lista.map((x) => [x.clave, x]));
+  const fija = (e) => !!(e.dias && `fijoS${n}` in e.dias);   // «fijoS7» (sin valor): la fila se queda en su día
   const origenes = Object.keys(mover).filter((de) => base[de] && base[de].ejercicios.length);
   const res = [];
   for (const l of 'LMXJVSD') {
     const propia = base[l] && !origenes.includes(l) ? base[l] : null;
     const llegan = origenes.filter((de) => mover[de] === l);
     if (!llegan.length) {
-      if (origenes.includes(l)) res.push({ clave: l, titulo: `Libre (movido al ${NOMBRE[mover[l]].toLowerCase()})`, ejercicios: [] });
+      if (origenes.includes(l)) res.push({ clave: l, titulo: `Libre (movido al ${NOMBRE[mover[l]].toLowerCase()})`, ejercicios: base[l].ejercicios.filter(fija) });
       else if (base[l]) res.push(base[l]);
       continue;
     }
     const vistos = new Set(propia ? propia.ejercicios.map((e) => e.nombre) : []);
-    const extra = llegan.flatMap((de) => base[de].ejercicios).filter((e) => !vistos.has(e.nombre) && vistos.add(e.nombre));
+    const extra = llegan.flatMap((de) => base[de].ejercicios.filter((e) => !fija(e))).filter((e) => !vistos.has(e.nombre) && vistos.add(e.nombre));
     const notaDe = llegan.map((de) => NOMBRE[de].toLowerCase()).join(' y del ');
     const con = propia && propia.ejercicios.length ? `${tituloCorto(propia.titulo)} + lo` : 'Lo';
     res.push({ clave: l, titulo: `${con} del ${notaDe}`, ejercicios: [...(propia ? propia.ejercicios : []), ...extra] });

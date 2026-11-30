@@ -9,7 +9,7 @@ A4
   ahora: '(L) Lunes  ·  Rehab + Isquios + Hombro + Gemelo + Espalda (desde S3)'
 L4
   antes: None
-  ahora: 'sesion;moverS6=X'
+  ahora: 'sesion;moverS6=X;moverS7=M'
 L5
   antes: None
   ahora: 'App (no tocar)'
@@ -252,7 +252,7 @@ H12
   ahora: '4 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
 I12
   antes: '3 @ RIR1/0'
-  ahora: '4 @ RIR1/0'
+  ahora: '2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido'
 J12
   antes: '4 @ RIR1/0'
   ahora: '5 @ RIR1/0'
@@ -525,7 +525,7 @@ H20
   ahora: '3 @ RIR1/0'
 I20
   antes: '4 @ RIR1/0'
-  ahora: '3 @ RIR1/0'
+  ahora: '3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)'
 J20
   antes: '5 @ RIR1/0'
   ahora: '3 @ RIR1/0'
@@ -801,7 +801,7 @@ K28
   ahora: None
 L28
   antes: None
-  ahora: 'sesion;tituloS5=Paseo · semana del chalazión;moverS6=J'
+  ahora: 'sesion;tituloS5=Paseo · semana del chalazión;moverS6=J;moverS7=J'
 A29
   antes: 'Curl martillo scott '
   ahora: None
@@ -870,7 +870,7 @@ K30
   ahora: None
 L30
   antes: None
-  ahora: 'sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro)'
+  ahora: 'sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro);moverS7=X'
 A31
   antes: 'Curl bayesian'
   ahora: 'Ejercicio'
@@ -1701,7 +1701,7 @@ H54
   ahora: '3 x45 s'
 I54
   antes: None
-  ahora: '—'
+  ahora: '3 x45 s'
 J54
   antes: None
   ahora: '—'
@@ -1710,7 +1710,7 @@ K54
   ahora: 'Semana del chalazión (S5): el isométrico va el jueves (el del viernes) y el sábado. Respirando, sin apnea.'
 L54
   antes: None
-  ahora: 'id=sentadilla-espanola;S6=S'
+  ahora: 'id=sentadilla-espanola;S6=S;S7=L;fijoS7'
 A55
   antes: 'Ejercicio'
   ahora: 'Patada de tríceps (mancuerna o goma)'
@@ -3102,7 +3102,7 @@ H101
   ahora: '—'
 I101
   antes: None
-  ahora: "10' Z2"
+  ahora: '—'
 J101
   antes: None
   ahora: "10' Z2"
@@ -3534,7 +3534,7 @@ H113
   ahora: 'Mié: lo del lunes\nJue: carrera N3 + prueba\nDom: partido\nTest 2 → vie 4/12'
 I113
   antes: None
-  ahora: 'Lun: +1 escalón\nMié: N4\nVie: test 2'
+  ahora: 'Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2'
 J113
   antes: None
   ahora: 'Lun: +1 escalón\nMié: N5'

@@ -81,6 +81,7 @@ test('días por semana: cada ejercicio va, cada semana, al día de su «Sn=» (f
     }
     const todos = Object.entries(esperado).flatMap(([l, fs]) => fs.map((f) => {
       const dia = f.cab ? (app(f.r)[`S${w.n}`] || app(f.cab)[`S${w.n}`] || l) : l;
+      if (f.cab && app(f.r)[`fijoS${w.n}`]) return { dia, movido: false, f };   // «fijoS7»: se queda en su día
       return { dia: mover[dia] || dia, movido: !!mover[dia], f };
     }));
     // Lo que llega movido no repite un ejercicio que ese día ya tiene (p. ej. el paseo).

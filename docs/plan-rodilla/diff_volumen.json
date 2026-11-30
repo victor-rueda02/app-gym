@@ -17,7 +17,7 @@
  {
   "celda": "L4",
   "antes": null,
-  "ahora": "sesion;moverS6=X"
+  "ahora": "sesion;moverS6=X;moverS7=M"
  },
  {
   "celda": "L5",
@@ -422,7 +422,7 @@
  {
   "celda": "I12",
   "antes": "3 @ RIR1/0",
-  "ahora": "4 @ RIR1/0"
+  "ahora": "2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido"
  },
  {
   "celda": "J12",
@@ -877,7 +877,7 @@
  {
   "celda": "I20",
   "antes": "4 @ RIR1/0",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)"
  },
  {
   "celda": "J20",
@@ -1337,7 +1337,7 @@
  {
   "celda": "L28",
   "antes": null,
-  "ahora": "sesion;tituloS5=Paseo · semana del chalazión;moverS6=J"
+  "ahora": "sesion;tituloS5=Paseo · semana del chalazión;moverS6=J;moverS7=J"
  },
  {
   "celda": "A29",
@@ -1452,7 +1452,7 @@
  {
   "celda": "L30",
   "antes": null,
-  "ahora": "sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro)"
+  "ahora": "sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro);moverS7=X"
  },
  {
   "celda": "A31",
@@ -2837,7 +2837,7 @@
  {
   "celda": "I54",
   "antes": null,
-  "ahora": "—"
+  "ahora": "3 x45 s"
  },
  {
   "celda": "J54",
@@ -2852,7 +2852,7 @@
  {
   "celda": "L54",
   "antes": null,
-  "ahora": "id=sentadilla-espanola;S6=S"
+  "ahora": "id=sentadilla-espanola;S6=S;S7=L;fijoS7"
  },
  {
   "celda": "A55",
@@ -5172,7 +5172,7 @@
  {
   "celda": "I101",
   "antes": null,
-  "ahora": "10' Z2"
+  "ahora": "—"
  },
  {
   "celda": "J101",
@@ -5892,7 +5892,7 @@
  {
   "celda": "I113",
   "antes": null,
-  "ahora": "Lun: +1 escalón\nMié: N4\nVie: test 2"
+  "ahora": "Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2"
  },
  {
   "celda": "J113",
