@@ -333,7 +333,7 @@ K14
   ahora: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Si llegas muy cansado al final del lunes, haz la espalda justo después de la prensa y deja gemelos e hiperextensiones para el final [LÓGICA]. Plano sagital (Dorsal Sup.) · Usar STRAPS obligatoriamente para anular fatiga previa de bíceps y proteger codos.'
 L14
   antes: None
-  ahora: 'id=dominada-neutra-dorsal;S1=V;S2=S'
+  ahora: 'id=dominada-neutra-dorsal;S1=V;S2=S;S7=J'
 A15
   antes: 'Ejercicio'
   ahora: 'Remo máquina (pecho apoyado 30°)'
@@ -369,7 +369,7 @@ K15
   ahora: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Plano sagital/híbrido (Dorsal Sup.) · Usar STRAPS, codos a ~30° hasta línea del torso.'
 L15
   antes: None
-  ahora: 'id=remo-maquina-pecho-apoyado-30;S1=V;S2=S'
+  ahora: 'id=remo-maquina-pecho-apoyado-30;S1=V;S2=S;S7=J'
 A16
   antes: 'Press inclinado barra (30–40°)'
   ahora: 'Aducción unil. polea alta (Pull-in)'
@@ -402,7 +402,7 @@ K16
   ahora: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Prioridad 3 (Dorsal Bajo) · De lado a la polea (con tobillera en muñeca o codo semirrígido) para aislar haz inferior sin usar bíceps ni codo · Sem 1-2 a RIR 1-2.'
 L16
   antes: None
-  ahora: 'id=aduccion-unil-polea-alta-pull-in;S1=V;S2=S'
+  ahora: 'id=aduccion-unil-polea-alta-pull-in;S1=V;S2=S;S7=J'
 A17
   antes: 'Extensión tríceps unil polea'
   ahora: None

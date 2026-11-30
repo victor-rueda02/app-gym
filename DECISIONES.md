@@ -766,6 +766,11 @@ martes.
     sin viernes, se estrena el viernes 4/12. Pruebas que usaban S7 como semana normal, a S8; nueva
     prueba de `fijoS7` en `cambios.test.mjs`.
 
+127. **La espalda del lunes (dominada, remo y pull-in), al pull del miércoles 2/12.** Petición del
+    usuario para aligerar el martes. `S7=J` en esas filas: van con el pull, que esa semana se hace
+    el miércoles (`moverS7=X`). El martes queda en push + rodilla, laterales, gemelo e
+    hiperextensiones; las series de la semana no cambian (74).
+
 ## Pendientes abiertos (30/11)
 
 Lista viva: quitar lo que se resuelva y añadir lo nuevo.

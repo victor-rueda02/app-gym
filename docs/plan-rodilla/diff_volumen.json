@@ -557,7 +557,7 @@
  {
   "celda": "L14",
   "antes": null,
-  "ahora": "id=dominada-neutra-dorsal;S1=V;S2=S"
+  "ahora": "id=dominada-neutra-dorsal;S1=V;S2=S;S7=J"
  },
  {
   "celda": "A15",
@@ -617,7 +617,7 @@
  {
   "celda": "L15",
   "antes": null,
-  "ahora": "id=remo-maquina-pecho-apoyado-30;S1=V;S2=S"
+  "ahora": "id=remo-maquina-pecho-apoyado-30;S1=V;S2=S;S7=J"
  },
  {
   "celda": "A16",
@@ -672,7 +672,7 @@
  {
   "celda": "L16",
   "antes": null,
-  "ahora": "id=aduccion-unil-polea-alta-pull-in;S1=V;S2=S"
+  "ahora": "id=aduccion-unil-polea-alta-pull-in;S1=V;S2=S;S7=J"
  },
  {
   "celda": "A17",
