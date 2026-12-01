@@ -127,7 +127,7 @@
  {
   "celda": "I7",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J7",
@@ -142,7 +142,7 @@
  {
   "celda": "L7",
   "antes": null,
-  "ahora": "id=elev-laterales-polea"
+  "ahora": "id=elev-laterales-polea;S7=J"
  },
  {
   "celda": "A8",
@@ -247,7 +247,7 @@
  {
   "celda": "I9",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J9",
@@ -262,7 +262,7 @@
  {
   "celda": "L9",
   "antes": null,
-  "ahora": "id=elev-laterales-mancuerna"
+  "ahora": "id=elev-laterales-mancuerna;S7=S"
  },
  {
   "celda": "A10",
@@ -425,11 +425,6 @@
   "ahora": "2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido"
  },
  {
-  "celda": "J12",
-  "antes": "4 @ RIR1/0",
-  "ahora": "5 @ RIR1/0"
- },
- {
   "celda": "K12",
   "antes": "Extensión de cadera · Rodillas con ligera flexión fija (~10-15°), subir empujando talones sin hiperextender zona lumbar.",
   "ahora": "Prensa con pies abajo · Pausa estricta de 2 s en máximo estiramiento abajo (sin rebotar en el tendón de Aquiles) + rodilla semirrígida."
@@ -482,7 +477,7 @@
  {
   "celda": "I13",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J13",
@@ -542,7 +537,7 @@
  {
   "celda": "I14",
   "antes": null,
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J14",
@@ -602,7 +597,7 @@
  {
   "celda": "I15",
   "antes": "Sem 7 (series@RIR)",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J15",
@@ -657,7 +652,7 @@
  {
   "celda": "I16",
   "antes": "3 @ RIR1/0",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J16",
@@ -877,7 +872,7 @@
  {
   "celda": "I20",
   "antes": "4 @ RIR1/0",
-  "ahora": "3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)"
+  "ahora": "2 @ RIR1\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción) y 1 serie de rotación externa «W»; si la barra molesta al hombro, mancuernas con agarre neutro"
  },
  {
   "celda": "J20",
@@ -937,7 +932,7 @@
  {
   "celda": "I21",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J21",
@@ -997,7 +992,7 @@
  {
   "celda": "I22",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "J22",
@@ -1057,7 +1052,7 @@
  {
   "celda": "I23",
   "antes": null,
-  "ahora": "2 @ RIR1/0"
+  "ahora": "—"
  },
  {
   "celda": "J23",
@@ -1117,7 +1112,7 @@
  {
   "celda": "I24",
   "antes": "Sem 7 (series@RIR)",
-  "ahora": "1 @ RIR0"
+  "ahora": "1 @ RIR1"
  },
  {
   "celda": "J24",
@@ -1158,6 +1153,11 @@
   "celda": "G25",
   "antes": "3 @ RIR1/0",
   "ahora": "—"
+ },
+ {
+  "celda": "I25",
+  "antes": "3 @ RIR1/0",
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "K25",
@@ -1557,7 +1557,7 @@
  {
   "celda": "I32",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J32",
@@ -1617,7 +1617,7 @@
  {
   "celda": "I33",
   "antes": null,
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J33",
@@ -1677,12 +1677,12 @@
  {
   "celda": "I34",
   "antes": "Sem 7 (series@RIR)",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J34",
   "antes": "Sem 8 (series@RIR)",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1/0"
  },
  {
   "celda": "K34",
@@ -1737,7 +1737,7 @@
  {
   "celda": "I35",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J35",
@@ -1797,7 +1797,7 @@
  {
   "celda": "I36",
   "antes": "2 x15–20",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J36",
@@ -1857,7 +1857,7 @@
  {
   "celda": "I37",
   "antes": "3 x8",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J37",
@@ -1917,7 +1917,7 @@
  {
   "celda": "I38",
   "antes": "2 x8",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J38",
@@ -2512,7 +2512,7 @@
  {
   "celda": "I48",
   "antes": "3 @ RIR1/0",
-  "ahora": "5 @ RIR1/0"
+  "ahora": "4 @ RIR1"
  },
  {
   "celda": "J48",
@@ -2548,6 +2548,11 @@
   "celda": "H49",
   "antes": "3 @ RIR1/0",
   "ahora": "2 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)"
+ },
+ {
+  "celda": "I49",
+  "antes": "3 @ RIR1/0",
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K49",
@@ -2602,7 +2607,7 @@
  {
   "celda": "I50",
   "antes": "2 @ RIR1/0",
-  "ahora": "4 @ RIR1/0"
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "J50",
@@ -2897,7 +2902,7 @@
  {
   "celda": "I55",
   "antes": "Sem 7 (series@RIR)",
-  "ahora": "1 @ RIR0"
+  "ahora": "1 @ RIR1"
  },
  {
   "celda": "J55",
@@ -2957,7 +2962,7 @@
  {
   "celda": "I56",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J56",
@@ -3017,12 +3022,12 @@
  {
   "celda": "I57",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "1 @ RIR1"
  },
  {
   "celda": "J57",
   "antes": "2 x15–20",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1/0"
  },
  {
   "celda": "K57",
@@ -3077,7 +3082,7 @@
  {
   "celda": "I58",
   "antes": "2 x8",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J58",
@@ -3127,7 +3132,7 @@
  {
   "celda": "I59",
   "antes": "4 @ RIR1/0",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "J59",
@@ -3487,12 +3492,12 @@
  {
   "celda": "I66",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "J66",
   "antes": null,
-  "ahora": "4 @ RIR1/0"
+  "ahora": "3 @ RIR1/0"
  },
  {
   "celda": "L66",
@@ -5892,7 +5897,7 @@
  {
   "celda": "I113",
   "antes": null,
-  "ahora": "Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2"
+  "ahora": "Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2\nVolumen −15 % y todo a RIR 1 (hombros y codos)"
  },
  {
   "celda": "J113",

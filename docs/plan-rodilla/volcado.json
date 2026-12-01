@@ -112,7 +112,7 @@
    "v": "2 @ RIR1/0"
   },
   "I7": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J7": {
    "v": "2 @ RIR1/0"
@@ -121,7 +121,7 @@
    "v": "Prioridad 1 · Polea altura muñeca/muslo en plano escapular (~30° adelante). Intercalar en superserie alterna con la abducción (máquina) para dar 3-4 min de descanso al deltoides antes de las mancuernas."
   },
   "L7": {
-   "v": "id=elev-laterales-polea"
+   "v": "id=elev-laterales-polea;S7=J"
   },
   "A8": {
    "v": "Abducción de pie unilateral (máquina)"
@@ -184,7 +184,7 @@
    "v": "2 @ RIR1/0"
   },
   "I9": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J9": {
    "v": "2 @ RIR1/0"
@@ -193,7 +193,7 @@
    "v": "Prioridad 1 · Hacer tras el 1er bloque de la abducción (máquina) · Perfil en acortamiento, controlar bajada sin rebotar."
   },
   "L9": {
-   "v": "id=elev-laterales-mancuerna"
+   "v": "id=elev-laterales-mancuerna;S7=S"
   },
   "A10": {
    "v": "Touchdown squat"
@@ -295,7 +295,7 @@
    "v": "2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido"
   },
   "J12": {
-   "v": "5 @ RIR1/0"
+   "v": "4 @ RIR1/0"
   },
   "K12": {
    "v": "Prensa con pies abajo · Pausa estricta de 2 s en máximo estiramiento abajo (sin rebotar en el tendón de Aquiles) + rodilla semirrígida."
@@ -328,7 +328,7 @@
    "v": "3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)"
   },
   "I13": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J13": {
    "v": "3 @ RIR1/0"
@@ -364,7 +364,7 @@
    "v": "1 @ RIR0"
   },
   "I14": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J14": {
    "v": "2 @ RIR1/0"
@@ -400,7 +400,7 @@
    "v": "2 @ RIR1/0"
   },
   "I15": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J15": {
    "v": "2 @ RIR1/0"
@@ -436,7 +436,7 @@
    "v": "2 @ RIR1/0"
   },
   "I16": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J16": {
    "v": "2 @ RIR1/0"
@@ -514,7 +514,7 @@
    "v": "3 @ RIR1/0"
   },
   "I20": {
-   "v": "3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)"
+   "v": "2 @ RIR1\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción) y 1 serie de rotación externa «W»; si la barra molesta al hombro, mancuernas con agarre neutro"
   },
   "J20": {
    "v": "3 @ RIR1/0"
@@ -550,7 +550,7 @@
    "v": "3 @ RIR1/0"
   },
   "I21": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J21": {
    "v": "3 @ RIR1/0"
@@ -586,7 +586,7 @@
    "v": "3 @ RIR1/0"
   },
   "I22": {
-   "v": "3 @ RIR1/0"
+   "v": "3 @ RIR1"
   },
   "J22": {
    "v": "3 @ RIR1/0"
@@ -622,7 +622,7 @@
    "v": "2 @ RIR1/0"
   },
   "I23": {
-   "v": "2 @ RIR1/0"
+   "v": "—"
   },
   "J23": {
    "v": "2 @ RIR1/0"
@@ -658,7 +658,7 @@
    "v": "1 @ RIR0"
   },
   "I24": {
-   "v": "1 @ RIR0"
+   "v": "1 @ RIR1"
   },
   "J24": {
    "v": "1 @ RIR0"
@@ -694,7 +694,7 @@
    "v": "3 @ RIR1/0"
   },
   "I25": {
-   "v": "3 @ RIR1/0"
+   "v": "3 @ RIR1"
   },
   "J25": {
    "v": "3 @ RIR1/0"
@@ -778,7 +778,7 @@
    "v": "3 @ RIR1/0"
   },
   "I32": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J32": {
    "v": "3 @ RIR1/0"
@@ -814,7 +814,7 @@
    "v": "2 @ RIR1/0"
   },
   "I33": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J33": {
    "v": "2 @ RIR1/0"
@@ -850,10 +850,10 @@
    "v": "—"
   },
   "I34": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J34": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1/0"
   },
   "K34": {
    "v": "Prioridad 1 (Hombro Lat.) · Sentado en banco a 75–80°, abducir en plano escapular (~30° adelante) sin rotar internamente el hombro."
@@ -886,7 +886,7 @@
    "v": "2 @ RIR1/0"
   },
   "I35": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J35": {
    "v": "2 @ RIR1/0"
@@ -922,7 +922,7 @@
    "v": "—"
   },
   "I36": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J36": {
    "v": "3 @ RIR1/0"
@@ -958,7 +958,7 @@
    "v": "—"
   },
   "I37": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J37": {
    "v": "3 @ RIR1/0"
@@ -994,7 +994,7 @@
    "v": "—"
   },
   "I38": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J38": {
    "v": "3 @ RIR1/0"
@@ -1288,7 +1288,7 @@
    "v": "3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)"
   },
   "I48": {
-   "v": "5 @ RIR1/0"
+   "v": "4 @ RIR1"
   },
   "J48": {
    "v": "5 @ RIR1/0"
@@ -1324,7 +1324,7 @@
    "v": "2 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)"
   },
   "I49": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J49": {
    "v": "3 @ RIR1/0"
@@ -1360,7 +1360,7 @@
    "v": "—"
   },
   "I50": {
-   "v": "4 @ RIR1/0"
+   "v": "3 @ RIR1"
   },
   "J50": {
    "v": "4 @ RIR1/0"
@@ -1474,7 +1474,7 @@
    "v": "1 @ RIR0"
   },
   "I55": {
-   "v": "1 @ RIR0"
+   "v": "1 @ RIR1"
   },
   "J55": {
    "v": "1 @ RIR0"
@@ -1510,7 +1510,7 @@
    "v": "2 @ RIR1/0"
   },
   "I56": {
-   "v": "2 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J56": {
    "v": "2 @ RIR1/0"
@@ -1546,10 +1546,10 @@
    "v": "2 @ RIR1/0"
   },
   "I57": {
-   "v": "2 @ RIR1/0"
+   "v": "1 @ RIR1"
   },
   "J57": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1/0"
   },
   "K57": {
    "v": "Prioridad 2 (Tríceps) · Agarre neutro (martillo) y brazos inclinados a ~100° hacia la cabeza: quita cizalla en epitróclea/olécranon y mantiene tensión constante."
@@ -1582,7 +1582,7 @@
    "v": "3 @ RIR1/0"
   },
   "I58": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J58": {
    "v": "3 @ RIR1/0"
@@ -1618,7 +1618,7 @@
    "v": "2 @ RIR1/0"
   },
   "I59": {
-   "v": "3 @ RIR1/0"
+   "v": "2 @ RIR1"
   },
   "J59": {
    "v": "3 @ RIR1/0"
@@ -1804,10 +1804,10 @@
    "v": "3 @ RIR1/0"
   },
   "I66": {
-   "v": "3 @ RIR1/0"
+   "v": "3 @ RIR1"
   },
   "J66": {
-   "v": "4 @ RIR1/0"
+   "v": "3 @ RIR1/0"
   },
   "L66": {
    "v": "id=abs-wesley-banco"
@@ -3130,7 +3130,7 @@
    "v": "Mié: lo del lunes\nJue: carrera N3 + prueba\nDom: partido\nTest 2 → vie 4/12"
   },
   "I113": {
-   "v": "Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2"
+   "v": "Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2\nVolumen −15 % y todo a RIR 1 (hombros y codos)"
   },
   "J113": {
    "v": "Lun: +1 escalón\nMié: N5"

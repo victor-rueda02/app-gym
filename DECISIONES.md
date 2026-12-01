@@ -771,7 +771,20 @@ martes.
     el miércoles (`moverS7=X`). El martes queda en push + rodilla, laterales, gemelo e
     hiperextensiones; las series de la semana no cambian (74).
 
-## Pendientes abiertos (30/11)
+## Volumen de S7-S8 con crujidos de hombros y codos (1/12)
+
+128. **S7 a 59 series y todo a RIR 1; S8 a 76.** Tras dos semanas casi sin entrenar, el usuario
+    nota crujidos en hombros y codos (apenas dolor). S7: −1 serie en cada ejercicio de 3 o más,
+    salvo contractora y abdominales; tríceps tras nuca fuera y press francés a 1 serie; nada a
+    RIR 0. El press inclinado del martes lleva la línea «antes, lo de rodilla y 1 serie de
+    rotación externa W; si la barra molesta al hombro, mancuernas con agarre neutro». Petición
+    del usuario: los laterales del lunes salen del martes: los de polea al pull del miércoles
+    (`S7=J`) y los de mancuerna al torso del sábado (`S7=S`). S8: las series de S6 del plan de
+    antes (76, en vez de 80), a revisar el lunes 7/12 según hombros y codos. Regla: los crujidos
+    sin dolor no cambian nada; si un ejercicio pasa de 3/10 durante o al día siguiente está peor,
+    ese ejercicio baja una serie o se cambia.
+
+## Pendientes abiertos (1/12)
 
 Lista viva: quitar lo que se resuelva y añadir lo nuevo.
 
@@ -781,7 +794,8 @@ Lista viva: quitar lo que se resuelva y añadir lo nuevo.
 - **+1 serie de deltoides posterior en todas las semanas:** aceptado por el usuario el 17/10
   (pasaría de 1→3 a 2→4), pero el Excel sigue con 1→3 (fila «Posterior polea», jueves).
 - **Semana S5 (chalazión):** aplicada (116-119), y S6-S8 reajustadas (120-122).
-- **Partido del 29/11:** fue bien (126). La rodilla, sin molestias el 30/11. Si el médico cambia algo o no hace el
+- **Partido del 29/11:** fue bien (126). La rodilla, sin molestias el 30/11.
+- **Lunes 7/12:** decidir el volumen de S8 (76 de momento) según hombros y codos (128). Si el médico cambia algo o no hace el
   isométrico/torso, nada que tocar: «Quitar de este día» en Hoy. Al volver, la española 5×45 s
   del brote/viaje sigue sin cambiar de nombre (111).
 - **Criterios para pasar a pliometría** tras llegar a ×6 (después del viaje): sin definir.

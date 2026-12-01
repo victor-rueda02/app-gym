@@ -101,11 +101,11 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
   // Excepción pedida (27/10): desde S2 el abs colgado del martes se queda en 1 serie y el
   // resto pasa al abs en máquina, justo debajo. Se comprueba que entre los dos suman lo
   // de antes, con el mismo RIR; el total de Abs no cambia (ver «series por grupo»).
-  // Excepciones del chalazión: S5 (17/11) es la semana de pausa y S6 (24/11) la de vuelta con el
-  // partido de fútbol del domingo; no se comparan. Desde el 19/11, S7-S8 llevan las series de
-  // S6-S7 de antes (sin el pico de S8).
+  // Excepciones del chalazión: S5 (17/11) es la semana de pausa, S6 (24/11) la de vuelta con el
+  // partido de fútbol del domingo y S7 (1/12) va con −1 serie y a RIR 1 por hombros y codos; no
+  // se comparan. S8 lleva las series de S6 de antes (decisión del 1/12; se revisa el 7/12).
   const repartidos = { M: { 'abs-colgado-retroversion': 'abs-maquina-crunch' } };
-  const deAntes = (s) => (s >= 5 ? s - 1 : s);
+  const deAntes = (s) => (s === 7 ? 5 : s);
   let n = 0;
   for (const [k, vieja] of Object.entries(VIEJO.BLOCK_VOL)) {
     for (const e of vieja.exercises) {
@@ -118,7 +118,7 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
         assert.equal(nuevo.pres[0].label, e.pres[0].label, `${k} ${e.name}: S1`);
         assert.equal(maquina.pres[0].label, '—', `${k} ${maquina.name}: S1`);
         for (let s = 1; s < 8; s++) {
-          if (s === 4 || s === 5) continue;   // S5-S6: chalazión y vuelta con partido
+          if (s >= 4 && s <= 6) continue;   // S5-S7: chalazión, partido y vuelta suave
           const antes = e.pres[deAntes(s)].label.match(/^(\d+) @ (RIR.*)$/);
           assert.equal(sinFecha(nuevo.pres[s].label), '1 @ RIR0', `${k} ${e.name}: S${s + 1}`);
           assert.equal(sinFecha(maquina.pres[s].label), `${antes[1] - 1} @ ${antes[2]}`, `${k} ${maquina.name}: S${s + 1}`);
@@ -127,8 +127,7 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
         n++;
         continue;
       }
-      // S7 (30/11): la vuelta tras el partido; las celdas con una línea de fecha cambian solo esa semana.
-      const semanas = [0, 1, 2, 3, 6, 7].filter((s) => s !== 6 || !/\n\d{1,2}\/\d{1,2}: /.test(nuevo.pres[s].label));
+      const semanas = [0, 1, 2, 3, 7];
       assert.deepEqual(semanas.map((s) => sinFecha(nuevo.pres[s].label)),
         semanas.map((s) => e.pres[deAntes(s)].label), `${k} ${e.name}`);
       assert.equal(nuevo.target, e.target, `${k} ${e.name}: objetivo`);
@@ -138,12 +137,12 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
   assert.ok(n >= 20, `solo ${n} ejercicios @RIR`);
 });
 
-test('series por grupo: 52 → 80 (antes, 88)', () => {
+test('series por grupo: 52 → 76 (antes, 88)', () => {
   // S6 (24/11): vuelta tras 2 semanas sin entrenar con partido el domingo: sin pierna 2 ni brazos del pull (56).
-  // S7 (30/11): gemelos del lunes 4 → 2 por las agujetas del partido (74).
-  // S5 (semana del chalazión, 17/11): solo el lunes y el torso suave del sábado (antes, 71); desde
-  // el 19/11, S6-S8 con las series de S5-S7 de antes (sin el pico de 88).
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => PLAN.seriesPorGrupo(n).TOTAL), [52, 57, 62, 66, 26, 56, 74, 80]);
+  // S7 (1/12): −1 serie en lo de 3 o más, sin tríceps tras nuca y francés a 1, por hombros y codos (59).
+  // S8 (1/12): las series de S6 de antes (76; sin el pico de 88). Se revisa el 7/12.
+  // S5 (semana del chalazión, 17/11): solo el lunes y el torso suave del sábado (antes, 71).
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => PLAN.seriesPorGrupo(n).TOTAL), [52, 57, 62, 66, 26, 56, 59, 76]);
 });
 
 test('correctivos (T en prono, W con banda, curl de muñeca): objetivo correctivo y fuera del recuento', () => {

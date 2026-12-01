@@ -137,7 +137,7 @@ ALTA CARDIO · 'Hitos y avisos | Calendario' (fila 113)
     F: 'AVISO fisio\n(ver Seguimiento)\nVie: bici'
     G: 'Lun: x8\nMar-dom: pausa (chalazión)\nJue y sáb: isométrico\nTest 2 → vie 27/11'
     H: 'Mié: lo del lunes\nJue: carrera N3 + prueba\nDom: partido\nTest 2 → vie 4/12'
-    I: 'Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2'
+    I: 'Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2\nVolumen −15 % y todo a RIR 1 (hombros y codos)'
     J: 'Lun: +1 escalón\nMié: N5'
     K: 'Entrada a la carrera (S2), con la regla de carrera: martes, paseo de 30 min a paso rápido (≤2/10, nivel previo en ≤60 min y el miércoles por la mañana no peor: el criterio 1 se evalúa solo con esa mañana, sin esperar a las 48 h); miércoles antes de correr, 10 touchdown con cada pierna y 20 saltitos a dos piernas (≤2/10). Si se cumplen los tres, 1.ª carrera ese miércoles (N1). Si no, esa semana no hay carrera (el domingo, como mucho, un paseo) y los criterios se repiten el miércoles siguiente [LÓGICA].'
 ALTA J · 'Jalón ancho plano frontal' (fila 32)
@@ -148,7 +148,7 @@ ALTA J · 'Jalón ancho plano frontal' (fila 32)
     F: '3 @ RIR1/0'
     G: '—'
     H: '3 @ RIR1/0'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'Prioridad 3 (Dorsal Bajo) · 1º fresco · Torso vertical, codos abiertos en plano frontal hasta ~90° · No encoger hombros.'
 ALTA J · 'Remo gironda abierto' (fila 33)
@@ -159,7 +159,7 @@ ALTA J · 'Remo gironda abierto' (fila 33)
     F: '2 @ RIR1/0'
     G: '—'
     H: '2 @ RIR1/0'
-    I: '2 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '2 @ RIR1/0'
     K: 'Plano transversal (Espalda Alta) · Codos abiertos y retracción escapular completa.'
 ALTA J · 'Laterales sentado' (fila 34)
@@ -170,8 +170,8 @@ ALTA J · 'Laterales sentado' (fila 34)
     F: '2 @ RIR1/0'
     G: '—'
     H: '—'
-    I: '2 @ RIR1/0'
-    J: '3 @ RIR1/0'
+    I: '2 @ RIR1'
+    J: '2 @ RIR1/0'
     K: 'Prioridad 1 (Hombro Lat.) · Sentado en banco a 75–80°, abducir en plano escapular (~30° adelante) sin rotar internamente el hombro.'
 BAJA/RENOMBRE J · 'Unilateral Abduction' (fila antigua 35)
 ALTA J · 'Jalón neutro' (fila 35)
@@ -182,10 +182,9 @@ ALTA J · 'Jalón neutro' (fila 35)
     F: '2 @ RIR1/0'
     G: '—'
     H: '2 @ RIR1/0'
-    I: '2 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '2 @ RIR1/0'
     K: 'Plano sagital (Dorsal Sup.) · Agarre neutro ancho hombros, llevar codos a los bolsillos cortando a 90° (protege codo/bíceps).'
-BAJA/RENOMBRE J · 'Touchdown squat' (fila antigua 36)
 ALTA J · 'Curl martillo scott' (fila 36)
     B: 'Bíceps'
     C: '2 @ RIR1/0'
@@ -194,9 +193,10 @@ ALTA J · 'Curl martillo scott' (fila 36)
     F: '3 @ RIR1/0'
     G: '—'
     H: '—'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'Prioridad 2 (Bíceps/Braquiorradial) · Agarre neutro (muy amigable para el codo). Bajar en 2-3 s y parar a ~15° de la extensión total para no sobrecargar tendón distal.'
+BAJA/RENOMBRE J · 'Touchdown squat' (fila antigua 36)
 ALTA J · 'Posterior polea' (fila 37)
     B: 'Hombro post.'
     C: '1 @ RIR0'
@@ -205,7 +205,7 @@ ALTA J · 'Posterior polea' (fila 37)
     F: '2 @ RIR1/0'
     G: '—'
     H: '—'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'Salud Hombro / Transversal · Clave para centrar cabeza humeral y compensar presses.'
 BAJA/RENOMBRE J · 'Back squat' (fila antigua 37)
@@ -217,7 +217,7 @@ ALTA J · 'Curl bayesian' (fila 38)
     F: '2 @ RIR1/0'
     G: '—'
     H: '—'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'Prioridad 2 (Bíceps en estiramiento) · Hombro en extensión detrás del torso; no dejar que el hombro rote hacia delante al subir.'
 BAJA/RENOMBRE J · 'Bulgarian split squat' (fila antigua 38)
@@ -238,6 +238,7 @@ ALTA L · 'Sentadilla iso pared unilateral' (fila 6)
 BAJA/RENOMBRE L · 'Unilateral abduction' (fila antigua 7)
 CAMBIA L · 'Elev laterales polea' (fila 6 -> 7)
     E: '2 @ RIR1/0' -> '2 @ RIR1/0\n2/11: con goma'
+    I: '2 @ RIR1/0' -> '2 @ RIR1'
     J: '3 @ RIR1/0' -> '2 @ RIR1/0'
     K: 'Prioridad 1 · Polea altura muñeca/muslo en plano escapular (~30° adelante). Intercalar en superserie alterna con Unilateral abduction para dar 3-4 min de descanso al deltoides antes de las mancuernas.' -> 'Prioridad 1 · Polea altura muñeca/muslo en plano escapular (~30° adelante). Intercalar en superserie alterna con la abducción (máquina) para dar 3-4 min de descanso al deltoides antes de las mancuernas.'
 ALTA L · 'Abducción de pie unilateral (máquina)' (fila 8)
@@ -252,8 +253,8 @@ ALTA L · 'Abducción de pie unilateral (máquina)' (fila 8)
     J: '3 x10-15/pierna\n@RIR1-2'
     K: 'Cadera: de pie, unilateral, en máquina; empieza por la D y sube carga cuando llegues a 15 con RIR 1-2. Cadera + rodilla combinadas = primera línea en los consensos de 2016 y 2018 [EVIDENCIA]. No cuenta como novedad: apenas carga la rodilla [LÓGICA].'
 CAMBIA L · 'Elev laterales mancuerna' (fila 8 -> 9)
+    I: '2 @ RIR1/0' -> '2 @ RIR1'
     K: 'Prioridad 1 · Hacer tras el 1er bloque de Unilateral abduction · Perfil en acortamiento, controlar bajada sin rebotar.' -> 'Prioridad 1 · Hacer tras el 1er bloque de la abducción (máquina) · Perfil en acortamiento, controlar bajada sin rebotar.'
-BAJA/RENOMBRE L · 'Prensa unil' (fila antigua 10)
 CAMBIA L · 'Touchdown squat' (fila 9 -> 10)
     D: '2 x15–20' -> '2 x10-15/pierna'
     E: '2 x15–20' -> '2 x10-15/pierna'
@@ -263,6 +264,7 @@ CAMBIA L · 'Touchdown squat' (fila 9 -> 10)
     I: '2 x15–20' -> '2 x10-15/pierna'
     J: '2 x15–20' -> '2 x10-15/pierna'
     K: 'fijo' -> 'Control antes de la prensa. D a la profundidad YA validada (la de la semana anterior), I completa; tempo 2-0-2, RIR 3; pelvis nivelada y rodilla hacia el 2.º-4.º dedo. Hace de filtro: si la D pasa de 3/10 aquí, ese lunes no se sube escalón en la prensa [LÓGICA].'
+BAJA/RENOMBRE L · 'Prensa unil' (fila antigua 10)
 ALTA L · 'Prensa unil · pesado y lento n.º 1' (fila 11)
     B: 'Rehab'
     C: '2 x12'
@@ -278,9 +280,11 @@ CAMBIA L · 'Gemelos prensa' (fila 11 -> 12)
     E: '4 @ RIR1/0' -> '4 @ RIR1/0\n2/11: de pie, 1 pierna, mancuerna'
     H: '4 @ RIR1/0' -> '4 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
     I: '5 @ RIR1/0' -> '2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido'
+    J: '5 @ RIR1/0' -> '4 @ RIR1/0'
 CAMBIA L · 'Hiperextensiones' (fila 12 -> 13)
     E: '2 @ RIR1/0' -> '2 @ RIR1/0\n2/11: PM rumano con barra (RIR 2)'
     H: '3 @ RIR1/0' -> '3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
+    I: '3 @ RIR1/0' -> '2 @ RIR1'
     J: '4 @ RIR1/0' -> '3 @ RIR1/0'
 ALTA L · 'Dominada neutra dorsal' (fila 14)
     B: 'Espalda'
@@ -290,7 +294,7 @@ ALTA L · 'Dominada neutra dorsal' (fila 14)
     F: '1 @ RIR0'
     G: '1 @ RIR0'
     H: '1 @ RIR0'
-    I: '2 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '2 @ RIR1/0'
     K: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Si llegas muy cansado al final del lunes, haz la espalda justo después de la prensa y deja gemelos e hiperextensiones para el final [LÓGICA]. Plano sagital (Dorsal Sup.) · Usar STRAPS obligatoriamente para anular fatiga previa de bíceps y proteger codos.'
 ALTA L · 'Remo máquina (pecho apoyado 30°)' (fila 15)
@@ -301,7 +305,7 @@ ALTA L · 'Remo máquina (pecho apoyado 30°)' (fila 15)
     F: '2 @ RIR1/0'
     G: '2 @ RIR1/0'
     H: '2 @ RIR1/0'
-    I: '2 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '2 @ RIR1/0'
     K: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Plano sagital/híbrido (Dorsal Sup.) · Usar STRAPS, codos a ~30° hasta línea del torso.'
 ALTA L · 'Aducción unil. polea alta (Pull-in)' (fila 16)
@@ -312,19 +316,22 @@ ALTA L · 'Aducción unil. polea alta (Pull-in)' (fila 16)
     F: '2 @ RIR1/0'
     G: '2 @ RIR1/0'
     H: '2 @ RIR1/0'
-    I: '2 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '2 @ RIR1/0'
     K: 'Desde S3 va el lunes, después de la pierna y el hombro (S1: viernes en el gimnasio; S2: sábado 31/10 en casa con peso libre). Prioridad 3 (Dorsal Bajo) · De lado a la polea (con tobillera en muñeca o codo semirrígido) para aislar haz inferior sin usar bíceps ni codo · Sem 1-2 a RIR 1-2.'
 CAMBIA M · 'Press inclinado barra (30–40°)' (fila 16 -> 20)
     G: '3 @ RIR1/0' -> '—'
-    I: '3 @ RIR1/0' -> '3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)'
+    I: '3 @ RIR1/0' -> '2 @ RIR1\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción) y 1 serie de rotación externa «W»; si la barra molesta al hombro, mancuernas con agarre neutro'
     J: '4 @ RIR1/0' -> '3 @ RIR1/0'
 CAMBIA M · 'Extensión tríceps unil polea' (fila 17 -> 21)
     G: '3 @ RIR1/0' -> '—'
+    I: '3 @ RIR1/0' -> '2 @ RIR1'
 CAMBIA M · 'Contractora (Pec Deck)' (fila 18 -> 22)
     G: '3 @ RIR1/0' -> '—'
+    I: '3 @ RIR1/0' -> '3 @ RIR1'
 CAMBIA M · 'Triceps tras nuca unil polea' (fila 19 -> 23)
     G: '2 @ RIR1/0' -> '—'
+    I: '2 @ RIR1/0' -> '—'
     J: '3 @ RIR1/0' -> '2 @ RIR1/0'
 CAMBIA M · 'Abs colgado (retroversión)' (fila 20 -> 24)
     D: '3 @ RIR1/0' -> '1 @ RIR0'
@@ -332,7 +339,7 @@ CAMBIA M · 'Abs colgado (retroversión)' (fila 20 -> 24)
     F: '3 @ RIR1/0' -> '1 @ RIR0'
     G: '4 @ RIR1/0' -> '—'
     H: '4 @ RIR1/0' -> '1 @ RIR0'
-    I: '4 @ RIR1/0' -> '1 @ RIR0'
+    I: '4 @ RIR1/0' -> '1 @ RIR1'
     J: '5 @ RIR1/0' -> '1 @ RIR0'
 ALTA M · 'Abs en máquina (crunch)' (fila 25)
     B: 'Abs'
@@ -342,7 +349,7 @@ ALTA M · 'Abs en máquina (crunch)' (fila 25)
     F: '2 @ RIR1/0'
     G: '—'
     H: '3 @ RIR1/0'
-    I: '3 @ RIR1/0'
+    I: '3 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'Desde S2 recoge las series del colgado (que se queda en 1) · Pies enganchados y cadera fija: enrollar el tronco llevando costillas hacia pelvis, sin tirar con los brazos ni flexionar la cadera. Bajar controlado, 2 s.'
 ALTA S · 'Sentadilla iso pared unilateral' (fila 54)
@@ -364,7 +371,7 @@ ALTA S · 'Patada de tríceps (mancuerna o goma)' (fila 55)
     F: '1 @ RIR0'
     G: '1 @ RIR4\n21/11: opcional · muy lejos del fallo, respirando, sin apnea'
     H: '1 @ RIR0'
-    I: '1 @ RIR0'
+    I: '1 @ RIR1'
     J: '1 @ RIR0'
     K: 'Primer sábado (31/10): peso libre nuevo → recalibra el peso por RIR; no es comparable con las cargas de máquina [LÓGICA]. S1: tríceps concentrado en polea. Brazo ligeramente por detrás del cuerpo para mantener la cabeza larga estirada [LÓGICA]. Prioridad 2 + Potenciación de codo · Hombro a -15° (extensión): máximo acortamiento de cabeza larga con torque nulo en flexión máxima de codo (calienta tendón para el francés).'
 ALTA S · 'Laterales con goma' (fila 56)
@@ -375,7 +382,7 @@ ALTA S · 'Laterales con goma' (fila 56)
     F: '2 @ RIR1/0'
     G: '2 @ RIR4\n21/11: opcional · muy lejos del fallo, respirando, sin apnea'
     H: '2 @ RIR1/0'
-    I: '2 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '2 @ RIR1/0'
     K: 'S1: laterales en polea. La goma imita mejor la curva de resistencia de la polea que la mancuerna [LÓGICA]. Prioridad 1 (Hombro Lat.) · Polea a altura de muñeca/muslo, abducción en plano escapular.'
 ALTA S · 'Press francés manc (banco plano)' (fila 57)
@@ -386,8 +393,8 @@ ALTA S · 'Press francés manc (banco plano)' (fila 57)
     F: '2 @ RIR1/0'
     G: '2 @ RIR4\n21/11: opcional · muy lejos del fallo, respirando, sin apnea'
     H: '2 @ RIR1/0'
-    I: '2 @ RIR1/0'
-    J: '3 @ RIR1/0'
+    I: '1 @ RIR1'
+    J: '2 @ RIR1/0'
     K: 'Prioridad 2 (Tríceps) · Agarre neutro (martillo) y brazos inclinados a ~100° hacia la cabeza: quita cizalla en epitróclea/olécranon y mantiene tensión constante.'
 ALTA S · 'Curl con mancuernas' (fila 58)
     B: 'Bíceps'
@@ -397,7 +404,7 @@ ALTA S · 'Curl con mancuernas' (fila 58)
     F: '3 @ RIR1/0'
     G: '3 @ RIR4\n21/11: opcional · muy lejos del fallo, respirando, sin apnea'
     H: '3 @ RIR1/0'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'S1: curl con barra Z. Barra recta solo si no molesta en muñeca ni codo. Prioridad 2 (Bíceps rango medio) · Usar el agarre de la barra Z (ancho o estrecho) que resulte 100% libre de molestia en muñeca y codo.'
 ALTA S · 'Press inclinado con mancuernas, agarre neutro' (fila 59)
@@ -408,7 +415,7 @@ ALTA S · 'Press inclinado con mancuernas, agarre neutro' (fila 59)
     F: '2 @ RIR1/0'
     G: '2 @ RIR4\n21/11: opcional · muy lejos del fallo, respirando, sin apnea'
     H: '2 @ RIR1/0'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'S1: press en máquina. Prioridad 4 (Haz clavicular) · 10/10 tras brazos: el agarre neutro y la trayectoria convergente ascendente aíslan el haz clavicular sin estrés en hombro ni codo.'
 ALTA S · 'Abducción unilateral' (fila 63)
@@ -452,8 +459,8 @@ ALTA S · 'Abs wesley banco' (fila 66)
     F: '3 @ RIR1/0'
     G: '—'
     H: '3 @ RIR1/0'
-    I: '3 @ RIR1/0'
-    J: '4 @ RIR1/0'
+    I: '3 @ RIR1'
+    J: '3 @ RIR1/0'
     K: None
 ALTA S · 'Elevación lateral en prono «T» (mancuernas, banco)' (fila 67)
     B: 'Hombro (correctivo)'
@@ -544,7 +551,6 @@ ALTA V · 'Bulgarian split squat' (fila 45)
     I: '2 x8/pierna'
     J: '2 x8/pierna'
     K: 'D primero: RIR 2 y profundidad validada el lunes. I: RIR 1-2 y rango completo. Tempo 3-1-3. Alterna piernas, 60-90 s entre una y otra.'
-BAJA/RENOMBRE V · 'Laterales polea' (fila antigua 46)
 ALTA V · 'Abducción de pie unilateral (máquina)' (fila 46)
     B: 'Rehab (cadera)'
     C: '2 x15–20'
@@ -556,6 +562,7 @@ ALTA V · 'Abducción de pie unilateral (máquina)' (fila 46)
     I: '3 x10-15/pierna\n@RIR1-2'
     J: '3 x10-15/pierna\n@RIR1-2'
     K: 'Misma máquina que el lunes; empieza por la D. Va DESPUÉS de la búlgara, para no fatigar el glúteo medio antes del trabajo a una pierna [LÓGICA]. Lunes + viernes = 72-96 h entre sesiones de cadera.'
+BAJA/RENOMBRE V · 'Laterales polea' (fila antigua 46)
 BAJA/RENOMBRE V · 'Press francés manc (banco plano)' (fila antigua 47)
 ALTA V · 'Touchdown squat' (fila 47)
     B: 'Rehab'
@@ -577,7 +584,7 @@ ALTA V · 'Isquios sentado' (fila 48)
     F: '4 @ RIR1/0'
     G: '—'
     H: '3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
-    I: '5 @ RIR1/0'
+    I: '4 @ RIR1'
     J: '5 @ RIR1/0'
     K: 'Isquios en estiramiento máximo (cadera a 90°) · Controlar fase excéntrica.'
 ALTA V · 'Aductores' (fila 49)
@@ -588,10 +595,11 @@ ALTA V · 'Aductores' (fila 49)
     F: '2 @ RIR1/0'
     G: '—'
     H: '2 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
-    I: '3 @ RIR1/0'
+    I: '2 @ RIR1'
     J: '3 @ RIR1/0'
     K: 'Plano transversal/frontal · Pausa de 1 s en apertura máxima sin dolor inguinal/rodilla.'
 BAJA/RENOMBRE V · 'Press máquina neutro ascendente' (fila antigua 49)
+BAJA/RENOMBRE V · 'Dominada neutra dorsal' (fila antigua 50)
 ALTA V · 'Gemelos prensa' (fila 50)
     B: 'Gemelos'
     C: '2 @ RIR1/0'
@@ -600,10 +608,9 @@ ALTA V · 'Gemelos prensa' (fila 50)
     F: '3 @ RIR1/0'
     G: '—'
     H: '—'
-    I: '4 @ RIR1/0'
+    I: '3 @ RIR1'
     J: '4 @ RIR1/0'
     K: 'Prensa con pies abajo · Pausa estricta de 2 s en máximo estiramiento abajo (sin rebote elástico).'
-BAJA/RENOMBRE V · 'Dominada neutra dorsal' (fila antigua 50)
 BAJA/RENOMBRE V · 'Remo máquina (pecho apoyado 30°)' (fila antigua 51)
 BAJA/RENOMBRE V · 'Aducción unil. polea alta (Pull-in)' (fila antigua 52)
 BAJA/RENOMBRE X · 'Jalón ancho plano frontal' (fila antigua 25)

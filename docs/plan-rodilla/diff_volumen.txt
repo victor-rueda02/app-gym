@@ -75,7 +75,7 @@ H7
   ahora: '2 @ RIR1/0'
 I7
   antes: '2 x15–20'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J7
   antes: '2 x15–20'
   ahora: '2 @ RIR1/0'
@@ -84,7 +84,7 @@ K7
   ahora: 'Prioridad 1 · Polea altura muñeca/muslo en plano escapular (~30° adelante). Intercalar en superserie alterna con la abducción (máquina) para dar 3-4 min de descanso al deltoides antes de las mancuernas.'
 L7
   antes: None
-  ahora: 'id=elev-laterales-polea'
+  ahora: 'id=elev-laterales-polea;S7=J'
 A8
   antes: 'Elev laterales mancuerna'
   ahora: 'Abducción de pie unilateral (máquina)'
@@ -147,7 +147,7 @@ H9
   ahora: '2 @ RIR1/0'
 I9
   antes: '2 x15–20'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J9
   antes: '2 x15–20'
   ahora: '2 @ RIR1/0'
@@ -156,7 +156,7 @@ K9
   ahora: 'Prioridad 1 · Hacer tras el 1er bloque de la abducción (máquina) · Perfil en acortamiento, controlar bajada sin rebotar.'
 L9
   antes: None
-  ahora: 'id=elev-laterales-mancuerna'
+  ahora: 'id=elev-laterales-mancuerna;S7=S'
 A10
   antes: 'Prensa unil'
   ahora: 'Touchdown squat'
@@ -253,9 +253,6 @@ H12
 I12
   antes: '3 @ RIR1/0'
   ahora: '2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido'
-J12
-  antes: '4 @ RIR1/0'
-  ahora: '5 @ RIR1/0'
 K12
   antes: 'Extensión de cadera · Rodillas con ligera flexión fija (~10-15°), subir empujando talones sin hiperextender zona lumbar.'
   ahora: 'Prensa con pies abajo · Pausa estricta de 2 s en máximo estiramiento abajo (sin rebotar en el tendón de Aquiles) + rodilla semirrígida.'
@@ -288,7 +285,7 @@ H13
   ahora: '3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
 I13
   antes: None
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J13
   antes: None
   ahora: '3 @ RIR1/0'
@@ -324,7 +321,7 @@ H14
   ahora: '1 @ RIR0'
 I14
   antes: None
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J14
   antes: None
   ahora: '2 @ RIR1/0'
@@ -360,7 +357,7 @@ H15
   ahora: '2 @ RIR1/0'
 I15
   antes: 'Sem 7 (series@RIR)'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J15
   antes: 'Sem 8 (series@RIR)'
   ahora: '2 @ RIR1/0'
@@ -393,7 +390,7 @@ H16
   ahora: '2 @ RIR1/0'
 I16
   antes: '3 @ RIR1/0'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J16
   antes: '4 @ RIR1/0'
   ahora: '2 @ RIR1/0'
@@ -525,7 +522,7 @@ H20
   ahora: '3 @ RIR1/0'
 I20
   antes: '4 @ RIR1/0'
-  ahora: '3 @ RIR1/0\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción)'
+  ahora: '2 @ RIR1\n1/12: antes, lo de rodilla (iso, touchdown, prensa y abducción) y 1 serie de rotación externa «W»; si la barra molesta al hombro, mancuernas con agarre neutro'
 J20
   antes: '5 @ RIR1/0'
   ahora: '3 @ RIR1/0'
@@ -561,7 +558,7 @@ H21
   ahora: '3 @ RIR1/0'
 I21
   antes: None
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J21
   antes: None
   ahora: '3 @ RIR1/0'
@@ -597,7 +594,7 @@ H22
   ahora: '3 @ RIR1/0'
 I22
   antes: None
-  ahora: '3 @ RIR1/0'
+  ahora: '3 @ RIR1'
 J22
   antes: None
   ahora: '3 @ RIR1/0'
@@ -633,7 +630,7 @@ H23
   ahora: '2 @ RIR1/0'
 I23
   antes: None
-  ahora: '2 @ RIR1/0'
+  ahora: '—'
 J23
   antes: None
   ahora: '2 @ RIR1/0'
@@ -669,7 +666,7 @@ H24
   ahora: '1 @ RIR0'
 I24
   antes: 'Sem 7 (series@RIR)'
-  ahora: '1 @ RIR0'
+  ahora: '1 @ RIR1'
 J24
   antes: 'Sem 8 (series@RIR)'
   ahora: '1 @ RIR0'
@@ -694,6 +691,9 @@ F25
 G25
   antes: '3 @ RIR1/0'
   ahora: '—'
+I25
+  antes: '3 @ RIR1/0'
+  ahora: '3 @ RIR1'
 K25
   antes: 'Prioridad 3 (Dorsal Bajo) · 1º fresco · Torso vertical, codos abiertos en plano frontal hasta ~90° · No encoger hombros.'
   ahora: 'Desde S2 recoge las series del colgado (que se queda en 1) · Pies enganchados y cadera fija: enrollar el tronco llevando costillas hacia pelvis, sin tirar con los brazos ni flexionar la cadera. Bajar controlado, 2 s.'
@@ -933,7 +933,7 @@ H32
   ahora: '3 @ RIR1/0'
 I32
   antes: None
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J32
   antes: None
   ahora: '3 @ RIR1/0'
@@ -969,7 +969,7 @@ H33
   ahora: '2 @ RIR1/0'
 I33
   antes: None
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J33
   antes: None
   ahora: '2 @ RIR1/0'
@@ -1005,10 +1005,10 @@ H34
   ahora: '—'
 I34
   antes: 'Sem 7 (series@RIR)'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J34
   antes: 'Sem 8 (series@RIR)'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1/0'
 K34
   antes: 'Notas'
   ahora: 'Prioridad 1 (Hombro Lat.) · Sentado en banco a 75–80°, abducir en plano escapular (~30° adelante) sin rotar internamente el hombro.'
@@ -1041,7 +1041,7 @@ H35
   ahora: '2 @ RIR1/0'
 I35
   antes: '2 x15–20'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J35
   antes: '2 x15–20'
   ahora: '2 @ RIR1/0'
@@ -1077,7 +1077,7 @@ H36
   ahora: '—'
 I36
   antes: '2 x15–20'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J36
   antes: '2 x15–20'
   ahora: '3 @ RIR1/0'
@@ -1113,7 +1113,7 @@ H37
   ahora: '—'
 I37
   antes: '3 x8'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J37
   antes: '3 x8'
   ahora: '3 @ RIR1/0'
@@ -1149,7 +1149,7 @@ H38
   ahora: '—'
 I38
   antes: '2 x8'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J38
   antes: '2 x8'
   ahora: '3 @ RIR1/0'
@@ -1506,7 +1506,7 @@ H48
   ahora: '3 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
 I48
   antes: '3 @ RIR1/0'
-  ahora: '5 @ RIR1/0'
+  ahora: '4 @ RIR1'
 J48
   antes: '3 @ RIR1/0'
   ahora: '5 @ RIR1/0'
@@ -1528,6 +1528,9 @@ G49
 H49
   antes: '3 @ RIR1/0'
   ahora: '2 @ RIR2\n25/11: RIR 2-3, lejos del fallo (partido el domingo)'
+I49
+  antes: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 K49
   antes: 'Prioridad 4 (Haz clavicular) · 10/10 tras brazos: el agarre neutro y la trayectoria convergente ascendente aíslan el haz clavicular sin estrés en hombro ni codo.'
   ahora: 'Plano transversal/frontal · Pausa de 1 s en apertura máxima sin dolor inguinal/rodilla.'
@@ -1560,7 +1563,7 @@ H50
   ahora: '—'
 I50
   antes: '2 @ RIR1/0'
-  ahora: '4 @ RIR1/0'
+  ahora: '3 @ RIR1'
 J50
   antes: '2 @ RIR1/0'
   ahora: '4 @ RIR1/0'
@@ -1737,7 +1740,7 @@ H55
   ahora: '1 @ RIR0'
 I55
   antes: 'Sem 7 (series@RIR)'
-  ahora: '1 @ RIR0'
+  ahora: '1 @ RIR1'
 J55
   antes: 'Sem 8 (series@RIR)'
   ahora: '1 @ RIR0'
@@ -1773,7 +1776,7 @@ H56
   ahora: '2 @ RIR1/0'
 I56
   antes: '2 x15–20'
-  ahora: '2 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J56
   antes: '2 x15–20'
   ahora: '2 @ RIR1/0'
@@ -1809,10 +1812,10 @@ H57
   ahora: '2 @ RIR1/0'
 I57
   antes: '2 x15–20'
-  ahora: '2 @ RIR1/0'
+  ahora: '1 @ RIR1'
 J57
   antes: '2 x15–20'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1/0'
 K57
   antes: 'fijo'
   ahora: 'Prioridad 2 (Tríceps) · Agarre neutro (martillo) y brazos inclinados a ~100° hacia la cabeza: quita cizalla en epitróclea/olécranon y mantiene tensión constante.'
@@ -1845,7 +1848,7 @@ H58
   ahora: '3 @ RIR1/0'
 I58
   antes: '2 x8'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J58
   antes: '2 x8'
   ahora: '3 @ RIR1/0'
@@ -1875,7 +1878,7 @@ H59
   ahora: '2 @ RIR1/0'
 I59
   antes: '4 @ RIR1/0'
-  ahora: '3 @ RIR1/0'
+  ahora: '2 @ RIR1'
 J59
   antes: '4 @ RIR1/0'
   ahora: '3 @ RIR1/0'
@@ -2091,10 +2094,10 @@ H66
   ahora: '3 @ RIR1/0'
 I66
   antes: None
-  ahora: '3 @ RIR1/0'
+  ahora: '3 @ RIR1'
 J66
   antes: None
-  ahora: '4 @ RIR1/0'
+  ahora: '3 @ RIR1/0'
 L66
   antes: None
   ahora: 'id=abs-wesley-banco'
@@ -3534,7 +3537,7 @@ H113
   ahora: 'Mié: lo del lunes\nJue: carrera N3 + prueba\nDom: partido\nTest 2 → vie 4/12'
 I113
   antes: None
-  ahora: 'Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2'
+  ahora: 'Lun: solo iso\nMar: lo del lunes (+1 escalón) + push\nMié: pull · Jue: N4\nVie: test 2\nVolumen −15 % y todo a RIR 1 (hombros y codos)'
 J113
   antes: None
   ahora: 'Lun: +1 escalón\nMié: N5'
