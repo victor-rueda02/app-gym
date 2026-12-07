@@ -72,7 +72,7 @@
  {
   "celda": "J6",
   "antes": "3 @ RIR1/0",
-  "ahora": "3 x45 s"
+  "ahora": "—"
  },
  {
   "celda": "K6",
@@ -132,7 +132,7 @@
  {
   "celda": "J7",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K7",
@@ -142,7 +142,7 @@
  {
   "celda": "L7",
   "antes": null,
-  "ahora": "id=elev-laterales-polea;S7=J"
+  "ahora": "id=elev-laterales-polea;S7=J;S8=J"
  },
  {
   "celda": "A8",
@@ -192,7 +192,7 @@
  {
   "celda": "J8",
   "antes": "2 @ RIR1/0",
-  "ahora": "3 x10-15/pierna\n@RIR1-2"
+  "ahora": "—"
  },
  {
   "celda": "K8",
@@ -252,7 +252,7 @@
  {
   "celda": "J9",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "—"
  },
  {
   "celda": "K9",
@@ -307,7 +307,7 @@
  {
   "celda": "J10",
   "antes": "2 x8",
-  "ahora": "2 x10-15/pierna"
+  "ahora": "—"
  },
  {
   "celda": "K10",
@@ -367,7 +367,7 @@
  {
   "celda": "J11",
   "antes": "5 @ RIR1/0",
-  "ahora": "2 x8/pierna\nnov: +1 escalón"
+  "ahora": "—"
  },
  {
   "celda": "K11",
@@ -425,6 +425,11 @@
   "ahora": "2 @ RIR2\n1/12: RIR 2-3, con las agujetas del partido"
  },
  {
+  "celda": "J12",
+  "antes": "4 @ RIR1/0",
+  "ahora": "2 @ RIR1"
+ },
+ {
   "celda": "K12",
   "antes": "Extensión de cadera · Rodillas con ligera flexión fija (~10-15°), subir empujando talones sin hiperextender zona lumbar.",
   "ahora": "Prensa con pies abajo · Pausa estricta de 2 s en máximo estiramiento abajo (sin rebotar en el tendón de Aquiles) + rodilla semirrígida."
@@ -432,7 +437,7 @@
  {
   "celda": "L12",
   "antes": null,
-  "ahora": "id=gemelos-prensa"
+  "ahora": "id=gemelos-prensa;S8=M"
  },
  {
   "celda": "A13",
@@ -482,7 +487,7 @@
  {
   "celda": "J13",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K13",
@@ -492,7 +497,7 @@
  {
   "celda": "L13",
   "antes": null,
-  "ahora": "id=hiperextensiones"
+  "ahora": "id=hiperextensiones;S8=M"
  },
  {
   "celda": "A14",
@@ -542,7 +547,7 @@
  {
   "celda": "J14",
   "antes": null,
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K14",
@@ -552,7 +557,7 @@
  {
   "celda": "L14",
   "antes": null,
-  "ahora": "id=dominada-neutra-dorsal;S1=V;S2=S;S7=J"
+  "ahora": "id=dominada-neutra-dorsal;S1=V;S2=S;S7=J;S8=J"
  },
  {
   "celda": "A15",
@@ -602,7 +607,7 @@
  {
   "celda": "J15",
   "antes": "Sem 8 (series@RIR)",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K15",
@@ -612,7 +617,7 @@
  {
   "celda": "L15",
   "antes": null,
-  "ahora": "id=remo-maquina-pecho-apoyado-30;S1=V;S2=S;S7=J"
+  "ahora": "id=remo-maquina-pecho-apoyado-30;S1=V;S2=S;S7=J;S8=J"
  },
  {
   "celda": "A16",
@@ -657,7 +662,7 @@
  {
   "celda": "J16",
   "antes": "4 @ RIR1/0",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K16",
@@ -667,7 +672,7 @@
  {
   "celda": "L16",
   "antes": null,
-  "ahora": "id=aduccion-unil-polea-alta-pull-in;S1=V;S2=S;S7=J"
+  "ahora": "id=aduccion-unil-polea-alta-pull-in;S1=V;S2=S;S7=J;S8=J"
  },
  {
   "celda": "A17",
@@ -782,7 +787,7 @@
  {
   "celda": "L18",
   "antes": null,
-  "ahora": "sesion"
+  "ahora": "sesion;moverS8=X"
  },
  {
   "celda": "A19",
@@ -877,7 +882,7 @@
  {
   "celda": "J20",
   "antes": "5 @ RIR1/0",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1\n9/12: antes, 1 serie de rotación externa «W»; si la barra molesta al hombro, mancuernas con agarre neutro"
  },
  {
   "celda": "K20",
@@ -937,7 +942,7 @@
  {
   "celda": "J21",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K21",
@@ -997,7 +1002,7 @@
  {
   "celda": "J22",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "K22",
@@ -1057,7 +1062,7 @@
  {
   "celda": "J23",
   "antes": null,
-  "ahora": "2 @ RIR1/0"
+  "ahora": "—"
  },
  {
   "celda": "K23",
@@ -1117,7 +1122,7 @@
  {
   "celda": "J24",
   "antes": "Sem 8 (series@RIR)",
-  "ahora": "1 @ RIR0"
+  "ahora": "1 @ RIR1"
  },
  {
   "celda": "K24",
@@ -1156,6 +1161,11 @@
  },
  {
   "celda": "I25",
+  "antes": "3 @ RIR1/0",
+  "ahora": "3 @ RIR1"
+ },
+ {
+  "celda": "J25",
   "antes": "3 @ RIR1/0",
   "ahora": "3 @ RIR1"
  },
@@ -1337,7 +1347,7 @@
  {
   "celda": "L28",
   "antes": null,
-  "ahora": "sesion;tituloS5=Paseo · semana del chalazión;moverS6=J;moverS7=J"
+  "ahora": "sesion;tituloS5=Paseo · semana del chalazión;moverS6=J;moverS7=J;moverS8=M"
  },
  {
   "celda": "A29",
@@ -1452,7 +1462,7 @@
  {
   "celda": "L30",
   "antes": null,
-  "ahora": "sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro);moverS7=X"
+  "ahora": "sesion;S1=X;S2=X;tituloS5=Isométrico + paseo · semana del chalazión;tituloS6=Espalda (sin brazos ni hombro);moverS7=X;moverS8=M"
  },
  {
   "celda": "A31",
@@ -1562,7 +1572,7 @@
  {
   "celda": "J32",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K32",
@@ -1622,7 +1632,7 @@
  {
   "celda": "J33",
   "antes": null,
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K33",
@@ -1682,7 +1692,7 @@
  {
   "celda": "J34",
   "antes": "Sem 8 (series@RIR)",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K34",
@@ -1742,7 +1752,7 @@
  {
   "celda": "J35",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K35",
@@ -1802,7 +1812,7 @@
  {
   "celda": "J36",
   "antes": "2 x15–20",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K36",
@@ -1862,7 +1872,7 @@
  {
   "celda": "J37",
   "antes": "3 x8",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K37",
@@ -1922,7 +1932,7 @@
  {
   "celda": "J38",
   "antes": "2 x8",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K38",
@@ -1992,7 +2002,7 @@
  {
   "celda": "A40",
   "antes": "Aductores",
-  "ahora": "(V) Viernes  ·  Rehab + Isquios + Aductores  ·  test de fuerza S3 / S7 (el 3.º, tras el viaje)  (desde S2; S1 se hizo el jueves; en S2, el viernes 30/10)"
+  "ahora": "(V) Viernes  ·  Rehab + Isquios + Aductores  ·  test de fuerza S3 / S8 (el 3.º, tras el viaje)  (desde S2; S1 se hizo el jueves; en S2, el viernes 30/10)"
  },
  {
   "celda": "B40",
@@ -2047,7 +2057,7 @@
  {
   "celda": "L40",
   "antes": null,
-  "ahora": "sesion;S1=J;tituloS5=Paseo · semana del chalazión;tituloS6=Torso (el del sábado), en el gimnasio"
+  "ahora": "sesion;S1=J;tituloS5=Paseo · semana del chalazión;tituloS6=Torso (el del sábado), en el gimnasio;moverS8=J"
  },
  {
   "celda": "A41",
@@ -2162,7 +2172,7 @@
  {
   "celda": "K42",
   "antes": null,
-  "ahora": "Isométrico de calentamiento del tendón, lo primero de la sesión: antes del test (S3/S7) o de la sentadilla. Sentadilla en pared a una pierna, D e I, con peso si hace falta. 3 series de 45 s por pierna (desde S4; antes, sentadilla española 2-3×45 s)."
+  "ahora": "Isométrico de calentamiento del tendón, lo primero de la sesión: antes del test (S3/S8) o de la sentadilla. Sentadilla en pared a una pierna, D e I, con peso si hace falta. 3 series de 45 s por pierna (desde S4; antes, sentadilla española 2-3×45 s)."
  },
  {
   "celda": "L42",
@@ -2212,12 +2222,12 @@
  {
   "celda": "I43",
   "antes": null,
-  "ahora": "2 aprox. +\n1 al fallo\npor pierna"
+  "ahora": "—"
  },
  {
   "celda": "J43",
   "antes": null,
-  "ahora": "—"
+  "ahora": "2 aprox. +\n1 al fallo\npor pierna"
  },
  {
   "celda": "K43",
@@ -2282,7 +2292,7 @@
  {
   "celda": "K44",
   "antes": "Notas",
-  "ahora": "Tras el test (S3/S7), carga por RIR. Tempo 3-1-3, RIR 2. Profundidad = la validada el lunes en la prensa. Postura habitual: un chasquido sin dolor no cambia nada; el apoyo ancho solo si te reduce el DOLOR [LÓGICA]."
+  "ahora": "Tras el test (S3/S8), carga por RIR. Tempo 3-1-3, RIR 2. Profundidad = la validada el lunes en la prensa. Postura habitual: un chasquido sin dolor no cambia nada; el apoyo ancho solo si te reduce el DOLOR [LÓGICA]."
  },
  {
   "celda": "L44",
@@ -2517,7 +2527,7 @@
  {
   "celda": "J48",
   "antes": "3 @ RIR1/0",
-  "ahora": "5 @ RIR1/0"
+  "ahora": "4 @ RIR1"
  },
  {
   "celda": "K48",
@@ -2551,6 +2561,11 @@
  },
  {
   "celda": "I49",
+  "antes": "3 @ RIR1/0",
+  "ahora": "2 @ RIR1"
+ },
+ {
+  "celda": "J49",
   "antes": "3 @ RIR1/0",
   "ahora": "2 @ RIR1"
  },
@@ -2612,7 +2627,7 @@
  {
   "celda": "J50",
   "antes": "2 @ RIR1/0",
-  "ahora": "4 @ RIR1/0"
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "K50",
@@ -2737,7 +2752,7 @@
  {
   "celda": "L52",
   "antes": null,
-  "ahora": "sesion;S1=V;tituloS5=Isométrico + torso suave · semana del chalazión;S6=V"
+  "ahora": "sesion;S1=V;tituloS5=Isométrico + torso suave · semana del chalazión;S6=V;moverS8=V"
  },
  {
   "celda": "A53",
@@ -2847,7 +2862,7 @@
  {
   "celda": "J54",
   "antes": null,
-  "ahora": "—"
+  "ahora": "3 x45 s"
  },
  {
   "celda": "K54",
@@ -2857,7 +2872,7 @@
  {
   "celda": "L54",
   "antes": null,
-  "ahora": "id=sentadilla-espanola;S6=S;S7=L;fijoS7"
+  "ahora": "id=sentadilla-espanola;S6=S;S7=L;fijoS7;fijoS8"
  },
  {
   "celda": "A55",
@@ -2907,7 +2922,7 @@
  {
   "celda": "J55",
   "antes": "Sem 8 (series@RIR)",
-  "ahora": "1 @ RIR0"
+  "ahora": "1 @ RIR1"
  },
  {
   "celda": "K55",
@@ -2967,7 +2982,7 @@
  {
   "celda": "J56",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K56",
@@ -3027,7 +3042,7 @@
  {
   "celda": "J57",
   "antes": "2 x15–20",
-  "ahora": "2 @ RIR1/0"
+  "ahora": "1 @ RIR1"
  },
  {
   "celda": "K57",
@@ -3087,7 +3102,7 @@
  {
   "celda": "J58",
   "antes": "2 x8",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K58",
@@ -3137,7 +3152,7 @@
  {
   "celda": "J59",
   "antes": "4 @ RIR1/0",
-  "ahora": "3 @ RIR1/0"
+  "ahora": "2 @ RIR1"
  },
  {
   "celda": "K59",
@@ -3497,7 +3512,7 @@
  {
   "celda": "J66",
   "antes": null,
-  "ahora": "3 @ RIR1/0"
+  "ahora": "3 @ RIR1"
  },
  {
   "celda": "L66",
@@ -5362,7 +5377,7 @@
  {
   "celda": "J104",
   "antes": null,
-  "ahora": "repite el\nmiércoles"
+  "ahora": "—"
  },
  {
   "celda": "K104",
@@ -5482,7 +5497,7 @@
  {
   "celda": "J106",
   "antes": null,
-  "ahora": "30 min"
+  "ahora": "—"
  },
  {
   "celda": "K106",
@@ -5902,7 +5917,7 @@
  {
   "celda": "J113",
   "antes": null,
-  "ahora": "Lun: +1 escalón\nMié: N5"
+  "ahora": "Lun: descanso (hombros)\nMar: pull + carrera\nMié: push · Jue: test 2\nSáb: viaje (iso)"
  },
  {
   "celda": "K113",

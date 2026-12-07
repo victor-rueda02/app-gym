@@ -99,8 +99,8 @@ check('Sentadilla iso: por pierna, con peso y 45 s de referencia', JSON.stringif
   && (await page.textContent('.ref-fija')).includes('45 s') && await page.locator('.stamp').count() === 0, JSON.stringify(await cabecera()));
 await hecho();
 
-/* --- Otro lunes recuerda la posición (el 7/12: los lunes 23 y 30/11 se movieron) --- */
-await irA('2026-12-07');
+/* --- Otro día de prensa recuerda la posición (martes 1/12: los lunes 23/11, 30/11 y 7/12 se movieron o no hubo) --- */
+await irA('2026-12-01');
 await abrirEj('Prensa unil');
 const aj2 = await page.$$eval('.aj-campo input', (l) => l.map((e) => e.value));
 check('El lunes siguiente la prensa sale con la profundidad D del último día (7)', aj2[0] === '7', aj2.join(','));

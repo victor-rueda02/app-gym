@@ -784,7 +784,33 @@ martes.
     sin dolor no cambian nada; si un ejercicio pasa de 3/10 durante o al día siguiente está peor,
     ese ejercicio baja una serie o se cambia.
 
-## Pendientes abiertos (1/12)
+## S8 antes del viaje, con los hombros tocados (7/12)
+
+El usuario repartió la S7 a su manera (le faltaron 3 series de isquios, 2 de gemelo y la segunda
+carrera; el domingo 6/12 hizo el cuádriceps y dos de hombro lateral, y el test 2 quedó aplazado).
+Sale de viaje el sábado 12/12 de madrugada (el viernes duerme ~3 h). Con los hombros algo tocados,
+eligió la semana: lunes de descanso, martes pull + carrera, miércoles push, jueves test 2 + pierna 2
+(así duerme bien la noche antes) y viernes el torso del sábado.
+
+129. **La semana, en el Excel (columna de S8).** `moverS8=M` en el jueves (pull) y en el miércoles
+    (carrera), `moverS8=X` en el martes (push), `moverS8=J` en el viernes (pierna 2 + test 2) y
+    `moverS8=V` en el sábado (torso). El lunes, sin pierna 1: **sin escalón esta semana** (la
+    prensa en «—»; el 3.º y el 4.º, después del viaje); su espalda (dominada, remo, pull-in) y los
+    laterales de polea van con el pull (`S8=J`), y el gemelo y las hiperextensiones (2 @ RIR1) con
+    el push del miércoles (`S8=M`); los laterales con mancuerna, fuera. La iso del sábado se queda
+    el sábado 12 (`fijoS8`), ya de viaje; el domingo 13, sin carrera. Volumen: el de S7 (RIR 1, sin
+    tríceps tras nuca, francés a 1) sin los laterales con mancuerna: **57 series** (antes, 76). Lo
+    que faltó de S7 no se recupera: el viaje hace de descarga. **Test 2 → jueves 10/12.** La
+    carrera del martes la decide el semáforo: sin la 2.ª de N4, lo normal es que repita N4.
+130. **Dos días que llegan a uno que también se mueve (código).** `diasMovidos` (rodilla-calc)
+    solo se quedaba con el último origen cuando el destino también se movía: el martes 8/12 perdía
+    la carrera y su regla. Ahora suma todos (sesión, regla y novedad). Prueba nueva en
+    `cambios.test.mjs`. Pruebas que usaban S8 como semana normal, a S4 (`cambios`, `e2e`) o a los
+    días nuevos (`progresion-ui`: bici el miércoles 9/12; `rodilla-hoy-ui`: carrera el martes 8/12;
+    `ejercicios-ui`: la prensa del martes 1/12); `plan.test` acepta una prensa en «—» y dos
+    orígenes con el mismo ejercicio; S8 ya no admite «semana sin viernes».
+
+## Pendientes abiertos (7/12)
 
 Lista viva: quitar lo que se resuelva y añadir lo nuevo.
 
@@ -795,9 +821,11 @@ Lista viva: quitar lo que se resuelva y añadir lo nuevo.
   (pasaría de 1→3 a 2→4), pero el Excel sigue con 1→3 (fila «Posterior polea», jueves).
 - **Semana S5 (chalazión):** aplicada (116-119), y S6-S8 reajustadas (120-122).
 - **Partido del 29/11:** fue bien (126). La rodilla, sin molestias el 30/11.
-- **Lunes 7/12:** decidir el volumen de S8 (76 de momento) según hombros y codos (128). Si el médico cambia algo o no hace el
+- **Volumen de S8:** decidido el 7/12 (129). Si el médico cambia algo o no hace el
   isométrico/torso, nada que tocar: «Quitar de este día» en Hoy. Al volver, la española 5×45 s
   del brote/viaje sigue sin cambiar de nombre (111).
+- **Tras el viaje (S10, desde el 21/12):** sin columna en el Excel. Pendiente: 3.º y 4.º escalón de la
+  prensa, carrera (N4/N5 según cómo acabe S8), test 3 (orientativo 25/12) y volumen según hombros.
 - **Criterios para pasar a pliometría** tras llegar a ×6 (después del viaje): sin definir.
 - **Sustituciones del 24/10:** lo registrado del 19 al 24/10 en «Aperturas polea», «Pullover»
   y «Dominadas medio abiertas» se pasó a «Contractora (Pec Deck)», «Pull-in» y «Jalón neutro».

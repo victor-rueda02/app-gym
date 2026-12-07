@@ -150,14 +150,16 @@ const RodillaCalc = (() => {
       if (!Object.keys(m).length) return d;
       const de = (dia) => dias.find((x) => x.sem === d.sem && x.dia === dia);
       let out = m[d.dia] ? { ...d, sesion: `Libre (movido al ${DIA_NOMBRE[m[d.dia]]})`, regla: SIN_REGLA, novedad: '—' } : d;
+      // `acc` = lo que ya lleva el día: el suyo (si no se movió) y lo de los orígenes ya sumados.
+      let acc = m[d.dia] ? null : d;
       for (const o of Object.keys(m).filter((x) => m[x] === d.dia)) {
         const src = de(o);
         if (!src) continue;
-        const propia = m[d.dia] ? null : d;
         out = { ...out,
-          sesion: [propia && propia.sesion && propia.sesion !== '—' ? propia.sesion : '', `${src.sesion} (del ${DIA_NOMBRE[o]})`].filter(Boolean).join(' + '),
-          regla: regla(propia ? out.regla : SIN_REGLA, src.regla),
-          novedad: novedad(propia ? out.novedad : '—', src.novedad) };
+          sesion: [acc && acc.sesion && acc.sesion !== '—' ? acc.sesion : '', `${src.sesion} (del ${DIA_NOMBRE[o]})`].filter(Boolean).join(' + '),
+          regla: regla(acc ? acc.regla : SIN_REGLA, src.regla),
+          novedad: novedad(acc ? acc.novedad : '—', src.novedad) };
+        acc = out;
       }
       return out;
     });

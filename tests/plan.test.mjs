@@ -85,7 +85,9 @@ test('días por semana: cada ejercicio va, cada semana, al día de su «Sn=» (f
       return { dia: mover[dia] || dia, movido: !!mover[dia], f };
     }));
     // Lo que llega movido no repite un ejercicio que ese día ya tiene (p. ej. el paseo).
+    const llegados = new Set();   // y dos días que llegan al mismo destino tampoco lo repiten (S8)
     const previstos = todos.filter((x) => !x.movido || !todos.some((y) => !y.movido && y.dia === x.dia && y.f.id === x.f.id))
+      .filter((x) => !x.movido || (!llegados.has(`${x.dia}:${x.f.id}`) && llegados.add(`${x.dia}:${x.f.id}`)))
       // un día que esa semana solo tiene cardio que no se hace («—») no es sesión
       .filter(({ dia }) => sesiones.some((s) => s.dow === DOW[dia]))
       .map(({ dia, f }) => `${DOW[dia]}:${f.id}`).sort();
@@ -164,7 +166,9 @@ test('escaleras coherentes con sus celdas y días de cada una', () => {
   const carrera = ejercicios.find(({ x }) => x.prog === 'carrera');
   for (let n = 1; n <= 8; n++) {
     const p = PLAN.PRENSA_NIVELES[PLAN.PRENSA_MAX[n]];
-    assert.ok(prensa.x.pres[n - 1].label.startsWith(`2 x${p.reps}`), `prensa S${n}`);
+    // «—»: esa semana no hay pierna 1 (S8, lunes 7/12 de descanso): el nivel se queda.
+    if (prensa.x.pres[n - 1].skip) assert.equal(PLAN.PRENSA_MAX[n], PLAN.PRENSA_MAX[n - 1], `prensa S${n}`);
+    else assert.ok(prensa.x.pres[n - 1].label.startsWith(`2 x${p.reps}`), `prensa S${n}`);
     const k = PLAN.CARRERA_MAX[n];
     const celda = carrera.x.pres[n - 1].label;
     // «—» después de S1: semana sin carrera (el nivel se queda, p. ej. la del chalazión).

@@ -4,7 +4,7 @@
    (o `python tools/excel_app.py --solo-cache` tras tocar código), y al cambiar, el móvil
    descarga la versión nueva. */
 
-const CACHE = 'gym-bfa2ccc9';
+const CACHE = 'gym-2aa2cab7';
 const ASSETS = [
   './',
   './index.html',

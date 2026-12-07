@@ -21,7 +21,8 @@ const ids = (s) => s.exercises.map((x) => x.id);
 const PULL_IN = PLAN.SIN_VIERNES.pullIn.id;
 
 test('solo se puede activar desde S3 y, sin activar, la semana es la del Excel', () => {
-  assert.deepEqual(PLAN.VOL_WEEKS.map((w) => PLAN.admiteSinViernes(w.n)), [false, false, true, true, true, true, true, true]);
+  assert.deepEqual(PLAN.VOL_WEEKS.map((w) => PLAN.admiteSinViernes(w.n)), [false, false, true, true, true, true, true, false]);
+  // S8 (7/12): el lunes no tiene pierna 1 y la pierna 2 ya va el jueves desde el Excel: no hay nada que activar.
   const normal = porDia(4);
   const s2 = porDia(2);
   con([1, 2], () => { assert.equal(PLAN.sinViernes(2), false); assert.deepEqual(porDia(2), s2); });
@@ -91,9 +92,9 @@ test('calendario de rodilla: el jueves con la regla y la sesión del viernes; el
   assert.match(de('2026-11-11').sesion, /\+ pull del jueves/);
   assert.equal(de('2026-11-11').regla, orig('2026-11-11').regla);
   assert.match(de('2026-12-04').novedad, /^Bici \(1\.ª vez/);
-  // Las demás semanas, tal cual. S6 y S7 llevan días movidos desde el Excel («moverS6=…»): salen
+  // Las demás semanas, tal cual. S6, S7 y S8 llevan días movidos desde el Excel («moverS6=…»): salen
   // igual que sin el interruptor, salvo el estreno de la bici.
-  const movidas = ['S6', 'S7'];
+  const movidas = ['S6', 'S7', 'S8'];
   const sinMov = (xs) => xs.filter((x) => !movidas.includes(x.sem));
   const normal = C.diasEfectivos(DATA.dias, PLAN);
   assert.deepEqual(sinMov(d).filter((x) => x.sem !== 'S4'), sinMov(DATA.dias).filter((x) => x.sem !== 'S4'));

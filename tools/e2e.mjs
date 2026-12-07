@@ -315,16 +315,19 @@ check('25/10 (domingo, S1): comparte la sesión del sábado',
   && (await page.textContent('.hero .week')) === 'Semana 1 · Volumen'
   && (await page.locator('main .ex').count()) === 5, await page.textContent('#hero-name'));
 
-// Desde S3 la pierna 2 va el viernes (el jueves es el pull).
-await goToDate('2026-12-11');
-check('11/12: semana 8, viernes (pierna 2)',
-  (await page.textContent('.hero .week')) === 'Semana 8 · Volumen'
-  && (await page.textContent('#hero-name')) === 'Rehab + Isquios + Aductores  ·  test de fuerza S3 / S7 (el 3.º, tras el viaje)  (desde S2; S1 se hizo el jueves; en S2, el viernes 30/10)',
+// Desde S3 la pierna 2 va el viernes (el jueves es el pull). S8 la lleva al jueves: se mira S4.
+await goToDate('2026-11-13');
+check('13/11: semana 4, viernes (pierna 2)',
+  (await page.textContent('.hero .week')) === 'Semana 4 · Volumen'
+  && (await page.textContent('#hero-name')) === 'Rehab + Isquios + Aductores  ·  test de fuerza S3 / S8 (el 3.º, tras el viaje)  (desde S2; S1 se hizo el jueves; en S2, el viernes 30/10)',
   await page.textContent('#hero-name'));
-const SQ8 = ['3 x8', 'prof. del lunes'].join(String.fromCharCode(10));
+const SQ8 = ['3 x10', 'prof. del lunes'].join(String.fromCharCode(10));
 const SENT = 'Sentadilla al cajón o desde pines · pesado y lento n.º 2';
-check('11/12: sentadilla 3 x8 (prof. del lunes)', (await presOf(SENT)) === SQ8);
-check('11/12: Isquios sentado 5 @ RIR1/0', (await presOf('Isquios sentado')) === '5 @ RIR1/0');
+check('13/11: sentadilla 3 x10 (prof. del lunes)', (await presOf(SENT)) === SQ8);
+check('13/11: Isquios sentado 4 @ RIR1/0', (await presOf('Isquios sentado')) === '4 @ RIR1/0');
+await goToDate('2026-12-10');
+check('10/12 (jueves, S8): la pierna 2 del viernes con el test 2', (await page.textContent('main')).includes('TEST fuerza')
+  && (await presOf(SENT)) === ['3 x8', 'prof. del lunes'].join(String.fromCharCode(10)));
 
 await goToDate('2026-07-21');
 check('21/07 sigue en el plan viejo (martes, semana 1)',
@@ -349,15 +352,17 @@ await page.click('[data-week="8"]');
 check('Semana 8: título y fechas',
   (await page.textContent('main .card h2')) === 'Semana 8 · Volumen'
   && (await page.textContent('main')).includes('7–13 dic'));
-check('Semana 8: sentadilla 3 x8 en el viernes', (await presOf(SENT)) === SQ8);
+await page.click('[data-week="4"]');
+check('Semana 4: sentadilla 3 x10 en el viernes', (await presOf(SENT)) === SQ8);
 const etiquetas = await page.locator('main .section-label').allTextContents();
-check('El plan nombra el sábado y el domingo de carrera (S8) como en el Excel',
+check('El plan nombra el sábado y el domingo de carrera (S4) como en el Excel',
   // Desde S2 el sábado es el torso en casa, con las filas de abdominales y correctivos detrás.
   etiquetas.includes('Sábado · casa, peso libre  ·  Torso (desde S2 = 31/10; S1 se hizo el viernes en el gimnasio)')
   && etiquetas.includes('Domingo · Carrera'), etiquetas.join(' | '));
-check('El plan marca el cardio en azul (bici y paseo de entrada el martes, paseo de entrada el sábado, bici el viernes, carrera miércoles y domingo, y con «—» los 4 paseos de S5, la prueba del partido y el partido de S6)',
+check('El plan marca el cardio en azul (bici y paseo de entrada el martes, paseo de entrada el sábado, bici el viernes, carrera miércoles y domingo, y con «—» la bici del martes de S4, los 4 paseos de S5, la prueba del partido y el partido de S6)',
   (await page.locator('main .ex.cardio').count()) === 12
-  && (await page.locator('main .ex.cardio.skip').count()) === 6);
+  && (await page.locator('main .ex.cardio.skip').count()) === 7,
+  `${await page.locator('main .ex.cardio').count()} / ${await page.locator('main .ex.cardio.skip').count()}: ${(await page.locator('main .ex.cardio.skip').allTextContents()).map((t) => t.slice(0, 30)).join(' | ')}`);
 check('Notas de semanas 9–10 en el plan',
   (await page.textContent('main')).includes('Semana 9 (14-20/12) · Viaje = descarga'));
 check('Reglas del plan nuevo (RIR1/0 y autorregulación)',

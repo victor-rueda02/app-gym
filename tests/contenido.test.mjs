@@ -103,7 +103,7 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
   // de antes, con el mismo RIR; el total de Abs no cambia (ver «series por grupo»).
   // Excepciones del chalazión: S5 (17/11) es la semana de pausa, S6 (24/11) la de vuelta con el
   // partido de fútbol del domingo y S7 (1/12) va con −1 serie y a RIR 1 por hombros y codos; no
-  // se comparan. S8 lleva las series de S6 de antes (decisión del 1/12; se revisa el 7/12).
+  // se comparan. S8 (7/12) repite S7 con los hombros aún tocados y antes del viaje: tampoco.
   const repartidos = { M: { 'abs-colgado-retroversion': 'abs-maquina-crunch' } };
   const deAntes = (s) => (s === 7 ? 5 : s);
   let n = 0;
@@ -118,7 +118,7 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
         assert.equal(nuevo.pres[0].label, e.pres[0].label, `${k} ${e.name}: S1`);
         assert.equal(maquina.pres[0].label, '—', `${k} ${maquina.name}: S1`);
         for (let s = 1; s < 8; s++) {
-          if (s >= 4 && s <= 6) continue;   // S5-S7: chalazión, partido y vuelta suave
+          if (s >= 4) continue;   // S5-S8: chalazión, partido, vuelta suave y hombros
           const antes = e.pres[deAntes(s)].label.match(/^(\d+) @ (RIR.*)$/);
           assert.equal(sinFecha(nuevo.pres[s].label), '1 @ RIR0', `${k} ${e.name}: S${s + 1}`);
           assert.equal(sinFecha(maquina.pres[s].label), `${antes[1] - 1} @ ${antes[2]}`, `${k} ${maquina.name}: S${s + 1}`);
@@ -127,7 +127,7 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
         n++;
         continue;
       }
-      const semanas = [0, 1, 2, 3, 7];
+      const semanas = [0, 1, 2, 3];
       assert.deepEqual(semanas.map((s) => sinFecha(nuevo.pres[s].label)),
         semanas.map((s) => e.pres[deAntes(s)].label), `${k} ${e.name}`);
       assert.equal(nuevo.target, e.target, `${k} ${e.name}: objetivo`);
@@ -137,12 +137,12 @@ test('hipertrofia como antes: los ejercicios con series @RIR conservan las 8 pre
   assert.ok(n >= 20, `solo ${n} ejercicios @RIR`);
 });
 
-test('series por grupo: 52 → 76 (antes, 88)', () => {
+test('series por grupo: 52 → 57 (antes, 88)', () => {
   // S6 (24/11): vuelta tras 2 semanas sin entrenar con partido el domingo: sin pierna 2 ni brazos del pull (56).
   // S7 (1/12): −1 serie en lo de 3 o más, sin tríceps tras nuca y francés a 1, por hombros y codos (59).
-  // S8 (1/12): las series de S6 de antes (76; sin el pico de 88). Se revisa el 7/12.
+  // S8 (7/12): las de S7 sin los laterales con mancuerna (hombros aún tocados) y el viaje justo después (57).
   // S5 (semana del chalazión, 17/11): solo el lunes y el torso suave del sábado (antes, 71).
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => PLAN.seriesPorGrupo(n).TOTAL), [52, 57, 62, 66, 26, 56, 59, 76]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => PLAN.seriesPorGrupo(n).TOTAL), [52, 57, 62, 66, 26, 56, 59, 57]);
 });
 
 test('correctivos (T en prono, W con banda, curl de muñeca): objetivo correctivo y fuera del recuento', () => {
@@ -172,7 +172,7 @@ test('pierna en dos días: rodilla lunes y viernes (S1: jueves), abducción en m
   assert.equal(PLAN.BLOCK_VOL.L.exercises[0].name, 'Sentadilla iso pared unilateral');
   assert.ok(PLAN.BLOCK_VOL.L.exercises.some((e) => /^Abducción de pie unilateral \(máquina\)/.test(e.name)));
   for (let n = 2; n <= 8; n++) {
-    if (n >= 5 && n <= 7) {   // S7: la iso del lunes 30/11 sale de esta fila   // chalazión (17/11) y vuelta con partido (24/11): el sábado, solo el isométrico
+    if (n >= 5) {   // S7: la iso del lunes 30/11 sale de esta fila; S8: la del sábado 12/12 (viaje)   // chalazión (17/11) y vuelta con partido (24/11): el sábado, solo el isométrico
       const rehab = PLAN.BLOCK_VOL.S.exercises.filter((e) => !e.pres[n - 1].skip && /Rehab/.test(e.target));
       assert.deepEqual(rehab.map((e) => e.id), ['sentadilla-espanola'], `S${n}: sábado`);
       continue;

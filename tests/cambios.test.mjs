@@ -52,27 +52,28 @@ test('S4: el sábado al domingo -> el domingo suma el torso a su carrera y el s�
 test('mover un día de pierna lleva la regla y la novedad de la rodilla al destino', () => {
   const dias = (c) => con(c, () => C.diasEfectivos(DATA.dias, PLAN));
   const normal = dias({});
-  const lunes = fila(normal, '2026-12-07');   // S8: pierna 1 con la novedad de la prensa
+  const lunes = fila(normal, '2026-11-09');   // S4: pierna 1 con la novedad de la prensa
   assert.notEqual(lunes.regla, '—');
-  const movido = dias({ movidos: { S8: { L: 'M' } } });
-  assert.equal(fila(movido, '2026-12-07').regla, '—');
-  assert.match(fila(movido, '2026-12-07').sesion, /^Libre \(movido al martes\)$/);
-  const martes = fila(movido, '2026-12-08');
+  const movido = dias({ movidos: { S4: { L: 'M' } } });
+  assert.equal(fila(movido, '2026-11-09').regla, '—');
+  assert.match(fila(movido, '2026-11-09').sesion, /^Libre \(movido al martes\)$/);
+  const martes = fila(movido, '2026-11-10');
   assert.equal(martes.regla, lunes.regla);
   assert.match(martes.sesion, /\(del lunes\)$/);
   assert.ok(martes.novedad.includes(lunes.novedad), martes.novedad);
   // Con la carrera el mismo día, manda la regla de carrera (≤2/10).
-  const conCarrera = dias({ movidos: { S8: { L: 'X' } } });
-  assert.match(fila(conCarrera, '2026-12-09').regla, /carrera/i);
+  const conCarrera = dias({ movidos: { S4: { L: 'X' } } });
+  assert.match(fila(conCarrera, '2026-11-11').regla, /carrera/i);
   // La progresión busca la prensa en el martes.
-  con({ movidos: { S8: { L: 'M' } } }, () => assert.equal(PLAN.diaEfectivo(8, 'L'), 'M'));
+  con({ movidos: { S4: { L: 'M' } } }, () => assert.equal(PLAN.diaEfectivo(4, 'L'), 'M'));
 });
 
 test('días movidos desde el Excel («moverS6=X»): S6, lunes al miércoles y carrera al jueves; la rodilla los sigue', () => {
   assert.deepEqual(PLAN.movidosPlan(6), { L: 'X', X: 'J' });
   assert.deepEqual(PLAN.movidosDe(6), { L: 'X', X: 'J' });
   assert.deepEqual(PLAN.movidosPlan(7), { L: 'M', X: 'J', J: 'X' });   // S7: lunes al martes, miércoles <-> jueves
-  assert.deepEqual(PLAN.movidosPlan(8), {});
+  assert.deepEqual(PLAN.movidosPlan(8), { J: 'M', X: 'M', M: 'X', V: 'J', S: 'V' });   // S8 (7/12)
+  assert.deepEqual(PLAN.movidosPlan(4), {});
   const s = porDia(6);
   assert.deepEqual(ids(s.L), []);
   assert.ok(ids(s.X).includes('prensa-unil-pesado-y-lento-n-1') && ids(s.X).includes('isquios-sentado'), ids(s.X).join());
@@ -112,6 +113,23 @@ test('fila fija («fijoS7»): el lunes 30/11 se queda con la sentadilla iso aunq
   assert.ok(ids(s.X).includes('jalon-ancho-plano-frontal') && ids(s.J).includes('andar-correr-en-llano'));
   assert.equal(PLAN.diaEfectivo(7, 'L'), 'M');
   assert.equal(PLAN.diaEfectivo(7, 'X'), 'J');
+});
+
+test('S8 (7/12): dos días a uno que también se mueve; la rodilla suma los dos (carrera + pull el martes)', () => {
+  const s = porDia(8);
+  assert.equal(s.L, undefined);                                   // lunes de descanso
+  assert.ok(ids(s.M).includes('andar-correr-en-llano') && ids(s.M).includes('jalon-ancho-plano-frontal'));
+  assert.ok(ids(s.M).includes('dominada-neutra-dorsal'));         // la espalda del lunes, con el pull
+  assert.ok(ids(s.X).includes('press-inclinado-barra-30-40'));
+  assert.ok(ids(s.J).includes('test-fuerza-extension-unilateral-en-maquina-90-45'));
+  assert.ok(ids(s.V).includes('press-maquina-neutro-ascendente'));
+  assert.deepEqual(ids(s.S), ['sentadilla-espanola']);           // fijoS8: el iso se queda el sábado
+  const dias = C.tablaDias(DATA.dias, {}, PLAN);
+  const mar = fila(dias, '2026-12-08');
+  assert.match(mar.session, /Carrera .*\(del miércoles\) \+ Pull \(del jueves\)/);
+  assert.match(mar.rule, /Carrera/);
+  assert.match(fila(dias, '2026-12-10').rule, /Gimnasio/);
+  assert.equal(fila(dias, '2026-12-11').rule, '—');
 });
 
 test('mover y semana sin viernes a la vez: se mueve lo que esa semana hay ese día', () => {
