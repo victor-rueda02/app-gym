@@ -311,6 +311,32 @@ textarea {
 .menu-ej .btn { margin-top: 8px; }
 .ex[disabled] { opacity: .45; }
 
+/* Hoy › Seleccionar varios (decisión 133). */
+.ex.seleccionable::before {
+  content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--muted); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff;
+}
+.ex.seleccionable.sel { border-color: var(--accent); }
+.ex.seleccionable.sel::before { content: '✓'; background: var(--accent); border-color: var(--accent); }
+.sel-hueco { height: 120px; }
+.sel-bar {
+  position: fixed; z-index: 30; left: 0; right: 0;
+  bottom: calc(64px + var(--safe-bottom));
+  max-width: 640px; margin: 0 auto;
+  padding: 10px 12px; background: var(--surface);
+  border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .35);
+}
+.sel-fila { display: flex; align-items: center; gap: 8px; }
+.sel-fila + .sel-fila { margin-top: 8px; }
+.sel-fila .btn { margin: 0; flex: 1; }
+.sel-fila .btn.line { flex: 0 0 34%; }
+.sel-n { flex: 1; font-size: 14px; font-weight: 600; }
+.sel-link { background: none; border: 0; color: var(--accent); font: inherit; font-size: 14px; padding: 6px 4px; }
+.sel-fila .btn:disabled { opacity: .45; }
+
 /* Plan › Ejercicios. */
 .ej-tag { font-size: 11px; color: var(--accent); font-weight: 600; margin-left: 4px; }
 .ej-prev { margin-top: 6px; }

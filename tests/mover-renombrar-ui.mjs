@@ -1,6 +1,6 @@
 /* Mover un ejercicio de día y cambiarle el nombre desde Hoy (pulsación larga), en iPhone 13
    emulado: martes 10/11 (S4) -> jueves 12/11 con sus series, traerlo de vuelta, renombrarlo
-   (ejercicio nuevo desde ese día) y comprobar la exportación y Progreso. Decisiones 131-132.
+   (ejercicio nuevo desde ese día) y comprobar la exportación y Progreso. Decisiones 131-133 (también «Seleccionar varios»).
    Capturas en tools/out/mover-*.png.
        node tests/mover-renombrar-ui.mjs                                                  */
 import { chromium, devices } from 'playwright';
@@ -137,6 +137,49 @@ const destino = (rels.match(new RegExp(`Id="${rid}"[^>]*Target="([^"]+)"`)) || r
 const hoja = destino ? new TextDecoder().decode(zip[`xl/${destino.replace(/^\/?xl\//, '')}`]) : '';
 const ss = zip['xl/sharedStrings.xml'] ? new TextDecoder().decode(zip['xl/sharedStrings.xml']) : '';
 check('La hoja Registro lleva el nombre nuevo', (hoja + ss).includes('Press con mancuernas prueba'), destino);
+
+/* --- Seleccionar varios: mover dos al sábado y quitarlos allí (decisión 133) --- */
+await page.click('[data-tab="today"]');
+await page.waitForSelector('#hero-name');
+await irA(MAR);
+await page.click('.cambios [data-seleccionar]');
+await page.waitForSelector('.sel-bar');
+const filasSel = page.locator('main .ex.seleccionable');
+check('Seleccionar varios: barra abajo y ejercicios marcables', await filasSel.count() >= 3
+  && (await page.textContent('.sel-bar .sel-n')).includes('Toca') && await page.isDisabled('[data-sel="mover"]'));
+await page.click('[data-sel="todos"]');
+check('«Todos» marca todos y luego «Ninguno» los desmarca', await page.locator('main .ex.sel').count() === await filasSel.count()
+  && (await page.textContent('[data-sel="todos"]')) === 'Ninguno');
+await page.click('[data-sel="todos"]');
+const dos = [(await filasSel.nth(0).locator('.nm').textContent()).trim(), (await filasSel.nth(1).locator('.nm').textContent()).trim()];
+await filasSel.nth(0).click();
+await filasSel.nth(1).click();
+check('Tocar marca sin abrir el ejercicio', await page.locator('main .ex.sel').count() === 2
+  && (await page.textContent('.sel-bar .sel-n')) === '2 seleccionados' && !(await page.isDisabled('[data-sel="mover"]')));
+await page.screenshot({ path: path.join(out, 'mover-seleccion.png') });
+await page.click('[data-sel="mover"]');
+await page.waitForSelector('#sheet:not([hidden]) [data-mover-ej]');
+check('La hoja de mover dice cuántos', (await page.textContent('#sheet-title')) === 'Mover 2 ejercicios');
+await page.click('[data-mover-ej="S"]');
+await page.waitForTimeout(80);
+const trasMover = await nombres();
+check('El martes ya no los tiene', dos.every((n) => !trasMover.includes(n)) && await page.locator('.sel-bar').count() === 0, trasMover.join(', '));
+check('Dos cambios en ejMovidos, al sábado', ((await reg()).ejMovidos || []).filter((m) => m.de === MAR && m.a === '2026-11-14').length === 2,
+  JSON.stringify((await reg()).ejMovidos));
+await irA('2026-11-14');
+const sabado = await page.$$eval('main .ex:not(.rod-item)', (l) => l.map((e) => e.textContent.replace(/\s+/g, ' ')));
+check('El sábado los tiene, «Del martes»', dos.every((n) => sabado.some((t) => t.includes(n) && t.includes('Del martes'))), sabado.join(' | '));
+await pulsar(dos[0]);
+await page.click('[data-menu="varios"]');
+await page.waitForSelector('.sel-bar');
+await page.locator('main .ex.seleccionable', { hasText: dos[1] }).first().click();
+check('Desde el menú, empieza con ese ya marcado', await page.locator('main .ex.sel').count() === 2);
+await page.click('[data-sel="quitar"]');
+await page.waitForTimeout(80);
+const trasQuitar = await nombres();
+check('Quitar: el sábado ya no los tiene', dos.every((n) => !trasQuitar.includes(n)), trasQuitar.join(', '));
+check('Quedan en «removed» del sábado (se pueden volver a poner)', ((await reg()).days['2026-11-14'].removed || []).length === 2
+  && await page.locator('.cambios .btn', { hasText: 'Volver a poner' }).count() === 2);
 
 await page.click('[data-tab="progress"]');
 await page.waitForTimeout(200);

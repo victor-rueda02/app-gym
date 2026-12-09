@@ -839,6 +839,16 @@ pulsación larga de cada ejercicio de Hoy (plan de volumen; el test no, porque e
     sigue siendo cosa del Excel (allí, renombrar con el mismo `id=` conserva el historial; esto es
     lo contrario: historial aparte). Campos opcionales: versión 5, sin migración. Pruebas:
     `tests/mover-renombrar.test.mjs` y `tests/mover-renombrar-ui.mjs`.
+133. **Seleccionar varios ejercicios para moverlos o quitarlos (9/12).** Petición del usuario. En
+    Hoy, «Seleccionar varios ejercicios» (Cambios de este día) o pulsación larga › «Seleccionar
+    varios» (empieza con ese marcado). Tocar un ejercicio lo marca (no lo abre); abajo, una barra
+    con el número, «Todos/Ninguno», «Cancelar», «Mover a otro día» y «Quitar». Mover usa la misma
+    hoja que con uno (131): si el día elegido ya tiene alguno, se mueven los demás y lo avisa; si
+    los tiene todos, sale desactivado. Quitar pide confirmación (y dice cuántas series apuntadas se
+    borran); los del plan se pueden volver a poner desde Cambios de este día y los añadidos se
+    quitan del todo, como con uno (112). El test no se puede marcar. La selección se acaba al
+    cambiar de día o de pestaña; no se guarda en el registro. Pruebas en
+    `tests/mover-renombrar-ui.mjs`.
 
 ## Pendientes abiertos (7/12)
 

@@ -20,6 +20,7 @@ const state = {
   // Filas visibles por ejercicio. Las series vacías no se guardan, así que sin
   // esto un "+ Añadir serie" se perdería en el siguiente render.
   rows: {},
+  seleccion: null,    // Hoy › «Seleccionar varios»: { date, ids: [] } (decisión 133)
 };
 
 const rowsKey = (date, exId) => `${date}|${exId}`;
@@ -137,6 +138,7 @@ function render() {
   document.querySelectorAll('.tabbar button')
     .forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
 
+  if (state.seleccion && (state.tab !== 'today' || state.exercise || state.seleccion.date !== state.date)) state.seleccion = null;
   if (state.exercise) renderExercise();
   else if (state.tab === 'today') renderToday();
   else if (state.tab === 'plan') renderPlan();
@@ -234,6 +236,7 @@ function renderToday() {
   });
   itemsRodilla(date).forEach((n) => view.appendChild(n));
   if (week.plan === 'vol') view.appendChild(cambiosCard(date, week, session));
+  if (state.seleccion) view.appendChild(barraSeleccion(date, week));
 
   const notes = el(`
     <div class="card">
@@ -298,7 +301,8 @@ function cambiosCard(date, week, session) {
   const todos = Object.values(PLAN.BLOCK_VOL).flatMap((s) => s.exercises);
   const delDia = (PLAN.previstaDe(date) || { exercises: [] }).exercises;   // con los nombres nuevos
   for (const id of Store.quitados(date)) {
-    const x = delDia.find((e) => e.id === id) || todos.find((e) => e.id === id);
+    const x = delDia.find((e) => e.id === id) || todos.find((e) => e.id === id)
+      || catalogoEjercicios().find((e) => e.id === id);   // p. ej. uno renombrado que llegó de otro día
     if (!x) continue;
     const b = el(`<button class="btn line">Volver a poner «${escapeHtml(x.name)}»</button>`);
     b.addEventListener('click', () => { Store.devolverAlDia(date, id); toast(`«${x.name}» vuelve a este día`); render(); });
@@ -313,6 +317,11 @@ function cambiosCard(date, week, session) {
     const b = el(`<button class="btn line" data-traer="${escapeHtml(m.id)}">Traer «${escapeHtml(x.name)}» del ${escapeHtml(dia)}</button>`);
     b.addEventListener('click', () => { Store.moverEjercicio({ raiz: m.id, id: x.id, de: m.a, a: date }); toast(`«${x.name}» vuelve a este día`); render(); });
     card.appendChild(b);
+  }
+  if (!state.seleccion && session.exercises.filter(seleccionable).length >= 2) {
+    const varios = el('<button class="btn ghost" data-seleccionar>Seleccionar varios ejercicios</button>');
+    varios.addEventListener('click', () => empezarSeleccion(date, null));
+    card.appendChild(varios);
   }
   const anadir = el('<button class="btn ghost">+ Añadir ejercicio</button>');
   anadir.addEventListener('click', () => abrirAnadir(date, week, session));
@@ -453,9 +462,17 @@ function exerciseRow(exercise, week, date, session) {
       <span class="pres">${logged ? `${logged}/${total}` : escapeHtml(pres.label)}</span>
     </button>`);
 
+  const sel = state.seleccion && state.seleccion.date === date && seleccionable(exercise);
+  if (sel) {
+    row.classList.add('seleccionable');
+    row.dataset.selId = exercise.id;
+    row.classList.toggle('sel', state.seleccion.ids.includes(exercise.id));
+  }
   let largo = false;
-  pulsacionLarga(row, () => { largo = true; menuEjercicio(exercise, week, date); });
+  pulsacionLarga(row, () => { if (state.seleccion) return; largo = true; menuEjercicio(exercise, week, date); });
   row.addEventListener('click', () => {
+    if (sel) { alternarSeleccion(exercise.id, row); return; }
+    if (state.seleccion) return;
     if (largo) { largo = false; return; }   // la pulsación larga ya abrió el menú
     state.exercise = { sessionId: session.id, exId: exercise.id, date };
     render();
@@ -517,40 +534,117 @@ function menuEjercicio(exercise, week, date) {
     const renombrar = el('<button class="btn ghost" data-menu="renombrar">Cambiar el nombre</button>');
     renombrar.addEventListener('click', () => abrirRenombrar(exercise, week, date));
     box.appendChild(renombrar);
+    const varios = el('<button class="btn ghost" data-menu="varios">Seleccionar varios</button>');
+    varios.addEventListener('click', () => { sheet.hidden = true; empezarSeleccion(date, exercise.id); });
+    box.appendChild(varios);
   }
   box.appendChild(editar);
   abrirSheet(exercise.name, box);
 }
 
-/* Mover un ejercicio (con sus series) a otro día de la misma semana. Lo del plan se guarda en
-   Store.ejMovidos; lo añadido pasa de un día al otro. Decisión 131. */
-function abrirMoverEjercicio(exercise, week, date) {
+/* Mover uno o varios ejercicios (con sus series) a otro día de la misma semana. Lo del plan se
+   guarda en Store.ejMovidos; lo añadido pasa de un día al otro. Decisiones 131 y 133. */
+const abrirMoverEjercicio = (exercise, week, date) => abrirMoverVarios([exercise], week, date);
+
+function abrirMoverVarios(lista, week, date) {
   const letra = PLAN.letraDe(date);
-  const n = Store.sets(date, exercise.id).filter(isLogged).length;
-  const aviso = exercise.prog
+  const n = lista.reduce((acc, x) => acc + Store.sets(date, x.id).filter(isLogged).length, 0);
+  const uno = lista.length === 1;
+  const queTexto = uno ? `«${lista[0].name}»` : `estos ${lista.length} ejercicios`;
+  const aviso = lista.some((x) => x.prog)
     ? ' La rodilla (semáforo y progresión) sigue contando el día del plan: para moverla también, mueve el entreno entero.' : '';
-  const box = el(`<div><p class="multi" style="margin:0 0 12px">Elige el día de esta semana en que haces «${escapeHtml(exercise.name)}»${n ? `; sus ${n} series apuntadas van con él` : ''}. Sale con la prescripción de esta semana.${escapeHtml(aviso)}</p></div>`);
+  const box = el(`<div><p class="multi" style="margin:0 0 12px">Elige el día de esta semana en que haces ${escapeHtml(queTexto)}${n ? `; ${n === 1 ? 'la serie apuntada va' : `las ${n} series apuntadas van`} con ${uno ? 'él' : 'ellos'}` : ''}. ${uno ? 'Sale' : 'Salen'} con la prescripción de esta semana.${escapeHtml(aviso)}</p></div>`);
   for (const l of PLAN.DIAS_PLAN) {
     if (l === letra) continue;
     const f = fechaDeLetra(date, l);
     const w = PLAN.weekFor(f);
     if (!w || w.plan !== 'vol' || w.n !== week.n) continue;
     const s = sesionDe(f);
-    const ya = s && s.exercises.some((x) => x.id === exercise.id);
+    const yaTiene = lista.filter((x) => s && s.exercises.some((e) => e.id === x.id));
+    const todos = yaTiene.length === lista.length;
     const titulo = s && s.exercises.length ? (s.title || 'Entreno') : 'Sin entreno';
-    const b = el(`<button class="ex" data-mover-ej="${l}" ${ya ? 'disabled' : ''}><div class="grow"><div class="nm">${escapeHtml(PLAN.NOMBRE_DIA[l])} ${escapeHtml(shortDate(f))}</div>
-      <div class="meta">${escapeHtml(ya ? 'Ya lo tiene' : titulo)}</div></div></button>`);
-    if (!ya) {
+    const meta = todos ? (uno ? 'Ya lo tiene' : 'Ya los tiene todos')
+      : yaTiene.length ? `${titulo} · ya tiene ${yaTiene.length === 1 ? `«${yaTiene[0].name}»` : `${yaTiene.length} de ellos`}` : titulo;
+    const b = el(`<button class="ex" data-mover-ej="${l}" ${todos ? 'disabled' : ''}><div class="grow"><div class="nm">${escapeHtml(PLAN.NOMBRE_DIA[l])} ${escapeHtml(shortDate(f))}</div>
+      <div class="meta">${escapeHtml(meta)}</div></div></button>`);
+    if (!todos) {
       b.addEventListener('click', () => {
-        Store.moverEjercicio({ raiz: exercise.raiz, id: exercise.id, de: date, a: f, anadido: !!exercise.added });
+        const van = lista.filter((x) => !yaTiene.includes(x));
+        van.forEach((x) => Store.moverEjercicio({ raiz: x.raiz, id: x.id, de: date, a: f, anadido: !!x.added }));
         sheet.hidden = true;
-        toast(`«${exercise.name}» movido al ${PLAN.NOMBRE_DIA[l].toLowerCase()}`);
+        state.seleccion = null;
+        const dia = PLAN.NOMBRE_DIA[l].toLowerCase();
+        toast(`${van.length === 1 ? `«${van[0].name}» movido` : `${van.length} ejercicios movidos`} al ${dia}${yaTiene.length ? ` (${yaTiene.length === 1 ? `«${yaTiene[0].name}» ya estaba` : `${yaTiene.length} ya estaban`})` : ''}`);
         render();
       });
     }
     box.appendChild(b);
   }
-  abrirSheet('Mover a otro día', box);
+  abrirSheet(uno ? 'Mover a otro día' : `Mover ${lista.length} ejercicios`, box);
+}
+
+/* Seleccionar varios (decisión 133): en Hoy, tocar los ejercicios los marca y la barra de abajo
+   los mueve a otro día o los quita de este. El test (enlace a Rodilla) no se selecciona. */
+const seleccionable = (x) => !x.link;
+
+function empezarSeleccion(date, id) {
+  state.seleccion = { date, ids: id ? [id] : [] };
+  render();
+}
+
+function alternarSeleccion(id, row) {
+  const ids = state.seleccion.ids;
+  state.seleccion.ids = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
+  row.classList.toggle('sel', state.seleccion.ids.includes(id));
+  pintarBarraSeleccion();
+}
+
+function pintarBarraSeleccion(bar = document.querySelector('.sel-bar')) {
+  if (!bar) return;
+  const n = state.seleccion.ids.length;
+  bar.querySelector('.sel-n').textContent = n ? `${n} seleccionado${n === 1 ? '' : 's'}` : 'Toca los ejercicios';
+  bar.querySelectorAll('[data-sel="mover"], [data-sel="quitar"]').forEach((b) => { b.disabled = !n; });
+  const todos = [...document.querySelectorAll('main .ex[data-sel-id]')].map((r) => r.dataset.selId);
+  bar.querySelector('[data-sel="todos"]').textContent = todos.length && todos.every((x) => state.seleccion.ids.includes(x)) ? 'Ninguno' : 'Todos';
+}
+
+function barraSeleccion(date, week) {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el('<div class="sel-hueco"></div>'));   // para que la barra no tape lo último
+  const bar = el(`<div class="sel-bar">
+      <div class="sel-fila"><span class="sel-n"></span><button class="sel-link" data-sel="todos">Todos</button><button class="sel-link" data-sel="cancelar">Cancelar</button></div>
+      <div class="sel-fila"><button class="btn" data-sel="mover">Mover a otro día</button><button class="btn line" data-sel="quitar">Quitar</button></div>
+    </div>`);
+  const elegidos = () => {
+    const s = sesionDe(date);
+    return (s ? s.exercises : []).filter((x) => state.seleccion.ids.includes(x.id));
+  };
+  bar.querySelector('[data-sel="cancelar"]').addEventListener('click', () => { state.seleccion = null; render(); });
+  bar.querySelector('[data-sel="todos"]').addEventListener('click', () => {
+    const filas = [...document.querySelectorAll('main .ex[data-sel-id]')];
+    const todos = filas.every((r) => state.seleccion.ids.includes(r.dataset.selId));
+    state.seleccion.ids = todos ? [] : filas.map((r) => r.dataset.selId);
+    filas.forEach((r) => r.classList.toggle('sel', !todos));
+    pintarBarraSeleccion();
+  });
+  bar.querySelector('[data-sel="mover"]').addEventListener('click', () => {
+    const lista = elegidos();
+    if (lista.length) abrirMoverVarios(lista, week, date);
+  });
+  bar.querySelector('[data-sel="quitar"]').addEventListener('click', () => {
+    const lista = elegidos();
+    if (!lista.length) return;
+    const n = lista.reduce((acc, x) => acc + Store.sets(date, x.id).filter(isLogged).length, 0);
+    const que = lista.length === 1 ? `«${lista[0].name}»` : `estos ${lista.length} ejercicios`;
+    if (!confirm(`¿Quitar ${que} de este día?${n ? ` Se borrarán también ${n === 1 ? 'su serie apuntada' : `sus ${n} series apuntadas`}.` : ''}`)) return;
+    lista.forEach((x) => (x.added ? Store.quitarAnadido(date, x.id) : Store.quitarDelDia(date, x.id)));
+    state.seleccion = null;
+    toast(lista.length === 1 ? `«${lista[0].name}» quitado de este día` : `${lista.length} ejercicios quitados de este día`);
+    render();
+  });
+  frag.appendChild(bar);
+  pintarBarraSeleccion(bar);   // las filas ya están en la página
+  return frag;
 }
 
 const sinTildes = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();

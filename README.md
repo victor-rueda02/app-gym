@@ -104,6 +104,8 @@ de inicio**. Se abre a pantalla completa, sin barra del navegador.
     semana, con sus series; se deshace desde los dos días), «Cambiar el nombre» (desde ese día se
     registra como un ejercicio nuevo, con su historial aparte; lo de antes no cambia) o «Editar
     parámetros». Decisiones 131-132.
+  - *Seleccionar varios* (en Cambios de este día o en la pulsación larga): se marcan varios
+    ejercicios y se mueven a otro día o se quitan de golpe. Decisión 133.
   - *Rodilla* (al final de la lista): tras la sesión (dolor durante y nivel a los 60 min), criterios
     de entrada a la carrera cuando tocan, y chasquido y notas.
 - **Cronómetro** — dentro de cada ejercicio, con *Iniciar / Pausar / A cero*.
@@ -168,7 +170,7 @@ node tests/contenido-ui.mjs     # Plan y Hoy contra el Excel en iPhone emulado (
 node tests/progresion-ui.mjs    # progresión real, entrada a la carrera y test (requiere playwright)
 node tests/progreso-ui.mjs      # pestaña Progreso y periodos en iPhone emulado (requiere playwright)
 node tests/cambios-ui.mjs       # mover el entreno y añadir ejercicios desde Hoy (requiere playwright)
-node tests/mover-renombrar-ui.mjs  # mover un ejercicio de día y cambiarle el nombre (requiere playwright)
+node tests/mover-renombrar-ui.mjs  # mover ejercicios de día (también varios), quitarlos y renombrar (requiere playwright)
 node tests/ejercicios-ui.mjs    # Plan › Ejercicios, pulsación larga y ajustes en Hoy (requiere playwright)
 node tests/selector-ui.mjs      # selector con buscador, grupos y recientes (requiere playwright)
 node tests/rodilla-hoy-ui.mjs   # tareas de rodilla como ítems de Hoy (requiere playwright)
