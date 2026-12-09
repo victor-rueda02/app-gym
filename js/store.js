@@ -42,7 +42,8 @@ async function idbGet() {
 /* Estructura:
    { v, days: { "2026-07-20": { sessionId, notes, entries: { exId: [ {kg,reps,secs,rir,mins,side} ] } } },
      knee: { days, weeks, entry, tests, depth }, sinViernes?: [4, …], peso?: { 'YYYY-MM-DD': kg },
-     movidos?: { 'S5': { S: 'D' } }, extras?: { id: { name, target } } }
+     movidos?: { 'S5': { S: 'D' } }, extras?: { id: { name, target, de? } },
+     ejMovidos?: [{ id, de, a }], renombres?: { idRaiz: [{ desde, id, nombre }] } }
    y en cada día, opcional, `added: [{ id, sets, reps, rir, plan? }]` (ver «Cambios desde Hoy»),
    `ajustes` y `removed`; `ejercicios?: { id: config }` (ver «Configuración de ejercicios»). Las
    series pueden llevar `x: { Steps, Discos… }` (columnas de profundidad).
@@ -333,6 +334,103 @@ function quitarAnadido(dateStr, exId) {
   persist();
 }
 
+/* Ejercicios movidos de día y renombrados desde Hoy (decisiones 131-132) ------------------
+   Campos opcionales, sin migración:
+   - `ejMovidos` [{ id, de, a }]: el ejercicio del plan de la fecha `de` se hace la fecha `a`
+     (misma semana); sus series y ajustes van con él. `id` es el del plan (el de antes de
+     cualquier renombrado), que no cambia. Los añadidos se mueven sin esto: pasan
+     de `added` de un día al del otro.
+   - `renombres` { idRaiz: [{ desde, id, nombre }] }: desde esa fecha (incluida), el ejercicio
+     `idRaiz` se registra como `id` (uno nuevo en `extras`, con `de: idRaiz`, o uno que ya
+     existía con ese nombre). Lo apuntado antes se queda con el nombre y el id de antes. */
+const ejMovidos = () => ((cache && Array.isArray(cache.ejMovidos)) ? cache.ejMovidos : []);
+const renombres = () => ((cache && cache.renombres && typeof cache.renombres === 'object') ? cache.renombres : {});
+
+/* Pasa las series y los ajustes de `idDe` en la fecha `de` a `idA` en la fecha `a`. */
+function pasarSeries(de, idDe, a, idA) {
+  const o = cache.days[de];
+  if (!o) return;
+  if (o.entries && o.entries[idDe]) {
+    const lista = o.entries[idDe];
+    delete o.entries[idDe];
+    if (lista.length) {
+      const d = day(a);
+      d.entries[idA] = [...(d.entries[idA] || []), ...lista];
+    }
+  }
+  if (o.ajustes && o.ajustes[idDe]) {
+    const aj = o.ajustes[idDe];
+    delete o.ajustes[idDe];
+    if (!Object.keys(o.ajustes).length) delete o.ajustes;
+    const d = day(a);
+    d.ajustes = { ...(d.ajustes || {}), [idA]: { ...aj, ...((d.ajustes || {})[idA] || {}) } };
+  }
+}
+
+/* Mueve un ejercicio (y sus series) de la fecha `de` a la fecha `a`. `raiz` = su id en el plan
+   (o con el que se añadió), que no cambia al renombrarlo; `id` = con el que se ve y se apunta.
+   `anadido`: era un ejercicio añadido ese día (se mueve su entrada de `added`). Mover de vuelta
+   a su día deshace el cambio. */
+function moverEjercicio({ raiz, id, de, a, anadido }) {
+  raiz = raiz || id;
+  if (!id || !de || !a || de === a) return;
+  pasarSeries(de, id, a, id);
+  const destino = day(a);
+  if (destino.removed) {   // si ese día se había quitado, vuelve
+    destino.removed = destino.removed.filter((x) => x !== id && x !== raiz);
+    if (!destino.removed.length) delete destino.removed;
+  }
+  if (anadido) {
+    const o = day(de);
+    const item = (o.added || []).find((x) => x.id === raiz);
+    o.added = (o.added || []).filter((x) => x.id !== raiz);
+    if (!o.added.length) delete o.added;
+    if (item) destino.added = [...(destino.added || []).filter((x) => x.id !== raiz), item];
+  } else {
+    let lista = ejMovidos();
+    const previo = lista.find((m) => m.id === raiz && m.a === de);
+    if (previo) {
+      lista = lista.filter((m) => m !== previo);
+      if (previo.de !== a) lista = [...lista, { id: raiz, de: previo.de, a }];
+    } else {
+      lista = [...lista.filter((m) => !(m.id === raiz && m.de === de)), { id: raiz, de, a }];
+    }
+    if (lista.length) cache.ejMovidos = lista; else delete cache.ejMovidos;
+  }
+  persist();
+}
+
+/* Renombra desde la fecha `desde` el ejercicio que ese día se ve como `actual` (su raíz es
+   `raiz`, el id del plan o del ejercicio creado). `idExistente`: el id de un ejercicio que ya
+   existía con ese nombre (se registra como él); si no, se crea uno nuevo. Las series de
+   `actual` de esa fecha en adelante pasan al nuevo. Devuelve el id nuevo. */
+function renombrar({ raiz, actual, nombre, target, desde, idExistente }) {
+  const limpio = String(nombre || '').trim();
+  if (!limpio) throw new Error('Falta el nombre');
+  let id = idExistente;
+  if (!id) {
+    id = `extra-${PLAN.slug(limpio)}`;
+    for (let i = 2; extras()[id] && extras()[id].name.toLowerCase() !== limpio.toLowerCase(); i++) id = `extra-${PLAN.slug(limpio)}-${i}`;
+    if (!extras()[id]) cache.extras = { ...extras(), [id]: { name: limpio, target: target || 'Otro', de: raiz } };
+  }
+  if (id === actual) return id;
+  const r = { ...renombres() };
+  const lista = (r[raiz] || []).filter((x) => x.desde !== desde);
+  const antes = lista.filter((x) => x.desde < desde);
+  // Volver al nombre original sin un renombrado anterior que deshacer: basta con quitar el de ese día.
+  if (id !== raiz || antes.length) lista.push({ desde, id, nombre: limpio });
+  lista.sort((x, y) => (x.desde < y.desde ? -1 : 1));
+  if (lista.length) r[raiz] = lista; else delete r[raiz];
+  if (Object.keys(r).length) cache.renombres = r; else delete cache.renombres;
+  for (const f of Object.keys(cache.days).filter((x) => x >= desde)) {
+    pasarSeries(f, actual, f, id);
+    const d = cache.days[f];
+    if (d.removed) d.removed = d.removed.map((x) => (x === actual ? id : x));
+  }
+  persist();
+  return id;
+}
+
 /* Configuración de ejercicios (Plan › Ejercicios, js/ejercicios.js) ------------------------
    Campos opcionales, sin migración:
    - `ejercicios` { id: config }: lo que el usuario ha ajustado de cada ejercicio;
@@ -435,10 +533,11 @@ const Store = {
   pesos, sincronizarBascula, importarBascula,
   movidos, setMovido, extras, crearExtra, anadidos, anadir, quitarAnadido,
   ejercicios, setEjercicio, setAjuste, quitados, quitarDelDia, devolverAlDia,
+  ejMovidos, renombres, moverEjercicio, renombrar,
 };
 
 // El plan lee de aquí qué semanas van sin viernes y los cambios hechos desde Hoy.
 if (typeof PLAN !== 'undefined') {
   PLAN.setFuenteSinViernes(semanasSinViernes);
-  PLAN.setFuenteCambios(() => ({ movidos: movidos(), extras: extras() }));
+  PLAN.setFuenteCambios(() => ({ movidos: movidos(), extras: extras(), ejMovidos: ejMovidos(), renombres: renombres() }));
 }

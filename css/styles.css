@@ -309,6 +309,7 @@ textarea {
 .aj-nota { display: block; margin-top: 8px; }
 .ex { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 .menu-ej .btn { margin-top: 8px; }
+.ex[disabled] { opacity: .45; }
 
 /* Plan › Ejercicios. */
 .ej-tag { font-size: 11px; color: var(--accent); font-weight: 600; margin-left: 4px; }

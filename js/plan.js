@@ -704,8 +704,54 @@ function catalogoAnadir() {
   const vistos = new Set();
   const delPlan = Object.values(BLOCK_VOL).flatMap((s) => s.exercises)
     .filter((x) => !x.link && !vistos.has(x.id) && vistos.add(x.id));
-  const extras = Object.entries((fuenteCambios() || {}).extras || {}).map(([id, e]) => ({ id, name: e.name, target: e.target, propio: true }));
+  const extras = Object.entries((fuenteCambios() || {}).extras || {}).map(([id, e]) => ejercicioPropio(id, e));
   return [...delPlan, ...extras];
+}
+
+/* Un ejercicio creado en la app, para los catálogos. Si salió de renombrar uno del plan
+   (`de`), lleva su prescripción, para que el 1RM y los parámetros sean los mismos. */
+function ejercicioPropio(id, e) {
+  const orig = e.de && Object.values(BLOCK_VOL).flatMap((s) => s.exercises).find((x) => x.id === e.de);
+  return { id, name: e.name, target: e.target, notes: '', propio: true, ...(orig ? { pres: orig.pres, sides: orig.sides } : {}) };
+}
+
+/* Renombrados desde Hoy (Store.renombrar): desde una fecha, un ejercicio se registra con otro
+   id y otro nombre; lo demás (prescripción, progresión, notas) sigue igual. `raiz` = el id con
+   el que sale en el plan o con el que se añadió; `nombreAntes`, el de antes. */
+function nombreDeId(id) {
+  const e = ((fuenteCambios() || {}).extras || {})[id];
+  if (e) return e.name;
+  const x = Object.values(BLOCK_VOL).flatMap((s) => s.exercises).find((y) => y.id === id);
+  return x ? x.name : null;
+}
+
+function renombrado(ex, fecha) {
+  if (!ex || ex.raiz) return ex;
+  const lista = ((fuenteCambios() || {}).renombres || {})[ex.id] || [];
+  const r = lista.filter((x) => x.desde <= fecha).sort((a, b) => (a.desde < b.desde ? -1 : 1)).pop();
+  if (!r || r.id === ex.id) return ex;
+  return { ...ex, id: r.id, name: nombreDeId(r.id) || r.nombre || ex.name, raiz: ex.id, nombreAntes: ex.name };
+}
+
+/* La sesión del plan de una fecha con los renombrados aplicados (sin quitar nada). */
+function previstaDe(fecha) {
+  const { week, options } = sessionFor(fecha);
+  const s = week && week.plan === 'vol' ? options[0] : null;
+  if (!s) return null;
+  const exercises = s.exercises.map((x) => renombrado(x, fecha));
+  return exercises.every((x, i) => x === s.exercises[i]) ? s : { ...s, exercises };
+}
+
+/* Un ejercicio movido de día desde Hoy ({ id, de, a }; id = el del plan, sin renombrar): el de
+   su día de origen (misma semana: la misma prescripción y la misma progresión), con el nombre
+   que tenga en el día al que va, marcado con `movidoDe`. */
+function ejercicioMovido(m) {
+  const w = weekFor(m.de);
+  if (!w || w.plan !== 'vol') return null;
+  const origen = sessionFor(m.de).options[0];
+  const x = (origen ? origen.exercises : []).find((e) => e.id === m.id)
+    || [...sessionsFor(w), ...Object.values(BLOCK_VOL)].flatMap((s) => s.exercises).find((e) => e.id === m.id);
+  return x ? { ...renombrado(x, m.a), movidoDe: m.de } : null;
 }
 
 /* Entrada de la bici: la del calendario o, si su semana va sin viernes, la primera bici de
@@ -794,19 +840,25 @@ function sessionFor(dateStr) {
    (ejercicios añadidos desde Hoy, que van detrás de los del plan); `quitados` =
    Store.day(fecha).removed (ejercicios del plan quitados ese día desde Hoy). */
 function sesionDelDia(dateStr, entries, anadidos, quitados) {
-  const { week, options } = sessionFor(dateStr);
+  const { week } = sessionFor(dateStr);
   if (!week || week.plan !== 'vol') return null;
-  const fuera = new Set(quitados || []);
-  const delPlan = options[0];
-  const prevista = delPlan && fuera.size ? { ...delPlan, exercises: delPlan.exercises.filter((x) => !fuera.has(x.id)) } : delPlan;
+  const movs = ((fuenteCambios() || {}).ejMovidos || []).filter((m) => m && m.id && m.de !== m.a);
+  // Fuera: lo quitado ese día y lo movido a otro día (por su id de ese día o el de antes de renombrar).
+  const fuera = new Set([...(quitados || []), ...movs.filter((m) => m.de === dateStr).map((m) => m.id)]);
+  const delPlan = previstaDe(dateStr);
+  const prevista = delPlan && fuera.size
+    ? { ...delPlan, exercises: delPlan.exercises.filter((x) => !fuera.has(x.id) && !fuera.has(x.raiz)) } : delPlan;
   const ids = new Set(prevista ? prevista.exercises.map((x) => x.id) : []);
-  const nuevos = (anadidos || []).filter((a) => a && !ids.has(a.id) && ids.add(a.id))
-    .map((a) => ejercicioAnadido(a, week)).filter(Boolean);
+  const llegan = movs.filter((m) => m.a === dateStr).map(ejercicioMovido)
+    .filter((x) => x && !fuera.has(x.id) && !fuera.has(x.raiz) && !ids.has(x.id) && ids.add(x.id));
+  const nuevos = (anadidos || []).filter(Boolean).map((a) => renombrado(ejercicioAnadido(a, week), dateStr))
+    .filter((x) => x && !ids.has(x.id) && ids.add(x.id));
   const todos = [...sessionsFor(week), ...Object.values(BLOCK_VOL)].flatMap((s) => s.exercises);
   const extras = (fuenteCambios() || {}).extras || {};
   const extra = Object.keys(entries || {}).filter((id) => entries[id].length && !ids.has(id) && !fuera.has(id))
     .map((id) => todos.find((x) => x.id === id)
       || (extras[id] && ejercicioAnadido({ id, sets: entries[id].length }, week))).filter(Boolean);
+  nuevos.unshift(...llegan);   // lo movido de otro día va detrás de lo del plan, antes de lo añadido
   if (!extra.length && !nuevos.length && prevista) return prevista;
   const letra = DIAS_PLAN.split('').find((l) => DOW[l] === dowOf(dateStr));
   const base = prevista || { id: `VOL-${letra}`, dow: DOW[letra], name: NOMBRE_DIA[letra], title: '', exercises: [] };
@@ -856,4 +908,5 @@ const PLAN = {
   LIBRO, etiquetasApp, DIAS_PLAN, NOMBRE_DIA, SEMANA_SEGUIMIENTO,
   SIN_VIERNES, setFuenteSinViernes, admiteSinViernes, sinViernes, diaSinViernes, entradaBici, letraDe,
   setFuenteCambios, setLadoDe, movidosDe, movidosPlan, movidosUsuario, diaEfectivo, sesionesBase, ejercicioAnadido, presAnadida, catalogoAnadir, dowOf,
+  ejercicioPropio, renombrado, previstaDe, nombreDeId,
 };

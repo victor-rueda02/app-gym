@@ -296,11 +296,22 @@ function cambiosCard(date, week, session) {
     card.appendChild(mover);
   }
   const todos = Object.values(PLAN.BLOCK_VOL).flatMap((s) => s.exercises);
+  const delDia = (PLAN.previstaDe(date) || { exercises: [] }).exercises;   // con los nombres nuevos
   for (const id of Store.quitados(date)) {
-    const x = todos.find((e) => e.id === id);
+    const x = delDia.find((e) => e.id === id) || todos.find((e) => e.id === id);
     if (!x) continue;
     const b = el(`<button class="btn line">Volver a poner «${escapeHtml(x.name)}»</button>`);
     b.addEventListener('click', () => { Store.devolverAlDia(date, id); toast(`«${x.name}» vuelve a este día`); render(); });
+    card.appendChild(b);
+  }
+  // Ejercicios de este día movidos a otro (pulsación larga › Mover a otro día).
+  for (const m of Store.ejMovidos().filter((x) => x.de === date)) {
+    const alla = sesionDe(m.a);
+    const x = alla && alla.exercises.find((e) => e.movidoDe === date && (e.raiz || e.id) === m.id);
+    if (!x) continue;
+    const dia = PLAN.NOMBRE_DIA[PLAN.letraDe(m.a)].toLowerCase();
+    const b = el(`<button class="btn line" data-traer="${escapeHtml(m.id)}">Traer «${escapeHtml(x.name)}» del ${escapeHtml(dia)}</button>`);
+    b.addEventListener('click', () => { Store.moverEjercicio({ raiz: m.id, id: x.id, de: m.a, a: date }); toast(`«${x.name}» vuelve a este día`); render(); });
     card.appendChild(b);
   }
   const anadir = el('<button class="btn ghost">+ Añadir ejercicio</button>');
@@ -437,7 +448,7 @@ function exerciseRow(exercise, week, date, session) {
     <button class="ex ${typeClass(exercise)} ${done ? 'done' : ''}">
       <div class="grow">
         <div class="nm">${escapeHtml(exercise.name)}</div>
-        <div class="meta">${exercise.added ? 'Añadido · ' : ''}${escapeHtml(exercise.target)}${shortNote(exercise.notes) ? ' · ' + escapeHtml(shortNote(exercise.notes)) : ''}</div>
+        <div class="meta">${exercise.added ? 'Añadido · ' : ''}${exercise.movidoDe ? `Del ${escapeHtml(PLAN.NOMBRE_DIA[PLAN.letraDe(exercise.movidoDe)].toLowerCase())} · ` : ''}${escapeHtml(exercise.target)}${shortNote(exercise.notes) ? ' · ' + escapeHtml(shortNote(exercise.notes)) : ''}</div>
       </div>
       <span class="pres">${logged ? `${logged}/${total}` : escapeHtml(pres.label)}</span>
     </button>`);
@@ -488,8 +499,105 @@ function menuEjercicio(exercise, week, date) {
     abrirEjercicioConfig(exercise.id);
   });
   box.appendChild(quitar);
+  if (week && week.plan === 'vol' && !exercise.link) {
+    if (exercise.movidoDe) {
+      const dia = PLAN.NOMBRE_DIA[PLAN.letraDe(exercise.movidoDe)].toLowerCase();
+      const volver = el(`<button class="btn line" data-menu="devolver">Devolver al ${escapeHtml(dia)}</button>`);
+      volver.addEventListener('click', () => {
+        Store.moverEjercicio({ raiz: exercise.raiz, id: exercise.id, de: date, a: exercise.movidoDe });
+        sheet.hidden = true;
+        toast(`«${exercise.name}» vuelve al ${dia}`);
+        render();
+      });
+      box.appendChild(volver);
+    }
+    const mover = el('<button class="btn ghost" data-menu="mover">Mover a otro día</button>');
+    mover.addEventListener('click', () => abrirMoverEjercicio(exercise, week, date));
+    box.appendChild(mover);
+    const renombrar = el('<button class="btn ghost" data-menu="renombrar">Cambiar el nombre</button>');
+    renombrar.addEventListener('click', () => abrirRenombrar(exercise, week, date));
+    box.appendChild(renombrar);
+  }
   box.appendChild(editar);
   abrirSheet(exercise.name, box);
+}
+
+/* Mover un ejercicio (con sus series) a otro día de la misma semana. Lo del plan se guarda en
+   Store.ejMovidos; lo añadido pasa de un día al otro. Decisión 131. */
+function abrirMoverEjercicio(exercise, week, date) {
+  const letra = PLAN.letraDe(date);
+  const n = Store.sets(date, exercise.id).filter(isLogged).length;
+  const aviso = exercise.prog
+    ? ' La rodilla (semáforo y progresión) sigue contando el día del plan: para moverla también, mueve el entreno entero.' : '';
+  const box = el(`<div><p class="multi" style="margin:0 0 12px">Elige el día de esta semana en que haces «${escapeHtml(exercise.name)}»${n ? `; sus ${n} series apuntadas van con él` : ''}. Sale con la prescripción de esta semana.${escapeHtml(aviso)}</p></div>`);
+  for (const l of PLAN.DIAS_PLAN) {
+    if (l === letra) continue;
+    const f = fechaDeLetra(date, l);
+    const w = PLAN.weekFor(f);
+    if (!w || w.plan !== 'vol' || w.n !== week.n) continue;
+    const s = sesionDe(f);
+    const ya = s && s.exercises.some((x) => x.id === exercise.id);
+    const titulo = s && s.exercises.length ? (s.title || 'Entreno') : 'Sin entreno';
+    const b = el(`<button class="ex" data-mover-ej="${l}" ${ya ? 'disabled' : ''}><div class="grow"><div class="nm">${escapeHtml(PLAN.NOMBRE_DIA[l])} ${escapeHtml(shortDate(f))}</div>
+      <div class="meta">${escapeHtml(ya ? 'Ya lo tiene' : titulo)}</div></div></button>`);
+    if (!ya) {
+      b.addEventListener('click', () => {
+        Store.moverEjercicio({ raiz: exercise.raiz, id: exercise.id, de: date, a: f, anadido: !!exercise.added });
+        sheet.hidden = true;
+        toast(`«${exercise.name}» movido al ${PLAN.NOMBRE_DIA[l].toLowerCase()}`);
+        render();
+      });
+    }
+    box.appendChild(b);
+  }
+  abrirSheet('Mover a otro día', box);
+}
+
+const sinTildes = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+
+/* Cambiar el nombre: desde este día (incluido) se registra como un ejercicio nuevo; lo de antes
+   se queda con el nombre de antes. Si el nombre es el de otro ejercicio, se registra como ese.
+   Decisión 132. */
+function abrirRenombrar(exercise, week, date) {
+  const objetivos = [...new Set([exercise.target, ...PLAN.VOL_GRUPOS, 'Rehab', 'Otro'])];
+  const box = el(`
+    <div class="anadir">
+      <label>Nombre nuevo <input id="rn-nombre" type="text" autocomplete="off" value="${escapeHtml(exercise.name)}"></label>
+      <label>Grupo muscular <select id="rn-grupo">${objetivos.map((g) => `<option>${escapeHtml(g)}</option>`).join('')}</select></label>
+      <p class="an-ayuda">Desde el ${escapeHtml(PLAN.NOMBRE_DIA[PLAN.letraDe(date)].toLowerCase())} ${escapeHtml(shortDate(date))} (incluido) se registra como un ejercicio nuevo, con su propio historial y 1RM, en todos los días en que salga. Lo apuntado antes se queda como «${escapeHtml(exercise.name)}». Las series, reps y RIR del plan no cambian.</p>
+      <p class="an-ayuda" id="rn-aviso" hidden></p>
+      <button class="btn" id="rn-ok">Guardar el nombre nuevo</button>
+    </div>`);
+  const $ = (s) => box.querySelector(s);
+  const catalogo = catalogoEjercicios();
+  const existente = () => {
+    const nombre = sinTildes($('#rn-nombre').value);
+    return nombre ? catalogo.find((x) => sinTildes(x.name) === nombre && x.id !== exercise.id) : null;
+  };
+  const aviso = () => {
+    const x = existente();
+    $('#rn-aviso').hidden = !x;
+    if (x) $('#rn-aviso').textContent = x.id === (exercise.raiz || exercise.id)
+      ? `Vuelve a registrarse como «${x.name}», el de antes.`
+      : `Ya existe «${x.name}»: desde este día se registra como ese ejercicio.`;
+    $('#rn-grupo').disabled = !!x;
+  };
+  $('#rn-nombre').addEventListener('input', aviso);
+  $('#rn-ok').addEventListener('click', () => {
+    const nombre = $('#rn-nombre').value.trim();
+    if (!nombre) { toast('Escribe el nombre'); return; }
+    if (sinTildes(nombre) === sinTildes(exercise.name)) { toast('Es el mismo nombre'); return; }
+    const x = existente();
+    const s = sesionDe(date);
+    if (x && s && s.exercises.some((e) => e.id === x.id)) { toast(`«${x.name}» ya está en este día`); return; }
+    const conf = Ejercicios.config(exercise);   // los parámetros de Hoy siguen igual
+    const id = Store.renombrar({ raiz: exercise.raiz || exercise.id, actual: exercise.id, nombre, target: $('#rn-grupo').value, desde: date, idExistente: x ? x.id : null });
+    if (!x && !Store.ejercicios()[id]) Store.setEjercicio(id, conf);
+    sheet.hidden = true;
+    toast(`Desde hoy: «${x ? x.name : nombre}»`);
+    render();
+  });
+  abrirSheet('Cambiar el nombre', box);
 }
 
 /* Plan › Ejercicios con un ejercicio abierto. */
@@ -778,7 +886,7 @@ function catalogoEjercicios() {
   const vistos = new Set();
   const delPlan = Object.values(PLAN.BLOCK_VOL).flatMap((s) => s.exercises)
     .filter((x) => !x.link && !vistos.has(x.id) && vistos.add(x.id));
-  const propios = Object.entries(Store.extras()).map(([id, e]) => ({ id, name: e.name, target: e.target, notes: '', propio: true }));
+  const propios = Object.entries(Store.extras()).map(([id, e]) => PLAN.ejercicioPropio(id, e));
   return [...delPlan, ...propios];
 }
 

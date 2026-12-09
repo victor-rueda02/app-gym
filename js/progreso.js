@@ -30,8 +30,11 @@ const Progreso = (() => {
     const conRir = new Set(Object.values(Store.all().days).flatMap((d) => d.added || []).filter((a) => a.rir).map((a) => a.id));
     const clave = JSON.stringify([extras, [...conRir].sort()]);
     if (cacheCat && clave === claveCat) return cacheCat;
-    const propios = { exercises: Object.entries(extras).map(([id, e]) => ({ id, name: e.name, target: e.target, notes: '',
-      pres: [conRir.has(id) ? { kind: 'rir', sets: 1 } : { kind: 'fixed', sets: 1 }] })) };
+    // Los que salen de renombrar uno del plan llevan su prescripción (PLAN.ejercicioPropio).
+    const propios = { exercises: Object.entries(extras).map(([id, e]) => {
+      const x = PLAN.ejercicioPropio(id, e);
+      return x.pres ? x : { ...x, pres: [conRir.has(id) ? { kind: 'rir', sets: 1 } : { kind: 'fixed', sets: 1 }] };
+    }) };
     claveCat = clave;
     return (cacheCat = C.catalogo(
       [...Object.values(PLAN.BLOCK_VOL), ...Object.values(PLAN.BLOCK_A), ...Object.values(PLAN.BLOCK_B), propios],

@@ -100,7 +100,10 @@ de inicio**. Se abre a pantalla completa, sin barra del navegador.
     **añadir ejercicios**, del plan o nuevos, con sus series, reps y RIR. Salen en la
     exportación (hoja Registro, marcados «Añadido en la app»), en Progreso y, si el día
     movido carga la rodilla, en el seguimiento. Decisiones 105-108.
-  - *Pulsación larga* sobre un ejercicio: «Quitar de este día» o «Editar parámetros».
+  - *Pulsación larga* sobre un ejercicio: «Quitar de este día», «Mover a otro día» (de la misma
+    semana, con sus series; se deshace desde los dos días), «Cambiar el nombre» (desde ese día se
+    registra como un ejercicio nuevo, con su historial aparte; lo de antes no cambia) o «Editar
+    parámetros». Decisiones 131-132.
   - *Rodilla* (al final de la lista): tras la sesión (dolor durante y nivel a los 60 min), criterios
     de entrada a la carrera cuando tocan, y chasquido y notas.
 - **Cronómetro** — dentro de cada ejercicio, con *Iniciar / Pausar / A cero*.
@@ -165,6 +168,7 @@ node tests/contenido-ui.mjs     # Plan y Hoy contra el Excel en iPhone emulado (
 node tests/progresion-ui.mjs    # progresión real, entrada a la carrera y test (requiere playwright)
 node tests/progreso-ui.mjs      # pestaña Progreso y periodos en iPhone emulado (requiere playwright)
 node tests/cambios-ui.mjs       # mover el entreno y añadir ejercicios desde Hoy (requiere playwright)
+node tests/mover-renombrar-ui.mjs  # mover un ejercicio de día y cambiarle el nombre (requiere playwright)
 node tests/ejercicios-ui.mjs    # Plan › Ejercicios, pulsación larga y ajustes en Hoy (requiere playwright)
 node tests/selector-ui.mjs      # selector con buscador, grupos y recientes (requiere playwright)
 node tests/rodilla-hoy-ui.mjs   # tareas de rodilla como ítems de Hoy (requiere playwright)

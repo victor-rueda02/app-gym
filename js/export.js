@@ -53,7 +53,9 @@ function buildRows() {
           num(s.kg), num(s.reps), num(s.secs), num(s.mins), num(s.rir),
           pres.label,
           // Lo añadido desde Hoy se marca; las pautas largas ya están en la hoja del plan.
-          exercise.added ? 'Añadido en la app' : (exercise.notes.length <= 40 ? exercise.notes : ''),
+          [exercise.added ? 'Añadido en la app' : '',
+            exercise.movidoDe ? `Movido del ${PLAN.NOMBRE_DIA[PLAN.letraDe(exercise.movidoDe)].toLowerCase()}` : '',
+            exercise.added || exercise.movidoDe || (exercise.notes || '').length > 40 ? '' : (exercise.notes || '')].filter(Boolean).join(' · '),
           ajustes,
         ]);
       });

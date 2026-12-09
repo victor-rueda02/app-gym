@@ -810,6 +810,36 @@ eligió la semana: lunes de descanso, martes pull + carrera, miércoles push, ju
     `ejercicios-ui`: la prensa del martes 1/12); `plan.test` acepta una prensa en «—» y dos
     orígenes con el mismo ejercicio; S8 ya no admite «semana sin viernes».
 
+## Mover un ejercicio de día y cambiarle el nombre desde Hoy (9/12)
+
+Petición del usuario: poder cambiar el nombre de un ejercicio y que se registre como un ejercicio
+nuevo, y mover ejercicios de un día a otro sin perder lo apuntado. Las dos opciones están en la
+pulsación larga de cada ejercicio de Hoy (plan de volumen; el test no, porque es un enlace a Rodilla).
+
+131. **Mover a otro día (de la misma semana).** Pulsación larga › «Mover a otro día»: lista los
+    otros días de esa semana (los que ya tienen ese ejercicio salen desactivados). El ejercicio va
+    detrás de lo del plan de ese día, marcado «Del martes», con la prescripción y la progresión de
+    esa semana; sus series y la posición de la máquina se van con él. Se deshace con «Devolver al
+    martes» (pulsación larga en el destino) o «Traer … del jueves» (Cambios de este día, en el
+    origen); moverlo otra vez sigue siendo un solo cambio. Se guarda en el registro como
+    `ejMovidos: [{ id, de, a }]` con el id del plan (el de antes de renombrar, que no cambia); los
+    añadidos se mueven pasando su entrada de `added` de un día al otro. Los de rodilla con
+    progresión se pueden mover, pero el semáforo sigue contando el día del plan (la hoja lo avisa:
+    para mover también la rodilla, mover el entreno entero, 105-106). En la exportación, Notas
+    dice «Movido del martes». Solo dentro de la semana, como el entreno entero (105).
+132. **Cambiar el nombre = ejercicio nuevo desde ese día.** Pulsación larga › «Cambiar el nombre»:
+    nombre y grupo muscular. Desde ese día (incluido) se registra con otro id (`extra-<nombre>`,
+    en `extras` con `de: <id del plan>`) en todos los días en que salga, con su propio historial y
+    1RM; lo apuntado antes se queda con el nombre y el id de antes (el historial no se toca). Las
+    series de ese día en adelante pasan al nuevo. Series, reps, RIR, progresión y notas siguen
+    siendo las del plan; los parámetros de Hoy (Plan › Ejercicios) se copian al nuevo. Si el nombre
+    es el de un ejercicio que ya existe (sin tildes ni mayúsculas), se registra como ese; volver al
+    nombre de antes el mismo día deshace el cambio. Se guarda como `renombres: { idDelPlan: [{
+    desde, id, nombre }] }`. La pestaña Plan sigue mostrando el nombre del Excel: cambiar el plan
+    sigue siendo cosa del Excel (allí, renombrar con el mismo `id=` conserva el historial; esto es
+    lo contrario: historial aparte). Campos opcionales: versión 5, sin migración. Pruebas:
+    `tests/mover-renombrar.test.mjs` y `tests/mover-renombrar-ui.mjs`.
+
 ## Pendientes abiertos (7/12)
 
 Lista viva: quitar lo que se resuelva y añadir lo nuevo.
